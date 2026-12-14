@@ -1,0 +1,4 @@
+source_code,target_code,valid_from,valid_to,cardinality,weight,rule_ref
+SENADORES_27,SENADORES_36,2009-02-07,,1:1,1.0,/rules/reglas_asignacion_escanos.md
+CONGRESO_NACIONAL,ALP,2009-02-07,,1:1,1.0,/rules/reglas_asignacion_escanos.md
+,ESPECIAL_IOC,2009-02-07,,0:1,,/rules/reglas_asignacion_escanos.md

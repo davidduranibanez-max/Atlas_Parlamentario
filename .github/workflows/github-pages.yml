@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Obtener el proyecto
         uses: actions/checkout@v7
+      - name: Validar paquete de conocimiento ODKN
+        run: python3 scripts/validate_odkn.py knowledge
       - name: Instalar, compilar y preparar la página estática
         uses: withastro/action@v6
         with:

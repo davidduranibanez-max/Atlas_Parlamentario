@@ -9,7 +9,7 @@ const filters={query:'',chamber:'',condition:'Titular',department:'',party:''};
 </div>
 <div class="explorer-layout">
  <div class="chambers-area">
-  <div id="chambers" data-year="2026" data-gestion="bo-eleccion-2025|2026|" set:html={chamberMarkup(initial, filters, '', 2026)}></div>
+  <div id="chambers" data-year="2026" data-gestion="bo-eleccion-2025|2026|" set:html={chamberMarkup(initial, filters, '', 2026, import.meta.env.BASE_URL)}></div>
   <details id="directory-layout" class="directory-layout">
    <summary class="directory-toggle"><span id="roster-title">Directorio por bancada</span><small id="roster-total"></small></summary>
    <section id="roster" class="atlas-roster" aria-labelledby="roster-title">
@@ -34,3 +34,5 @@ const filters={query:'',chamber:'',condition:'Titular',department:'',party:''};
  </details>
  </div>
 </div>
+<dialog id="person-modal" class="person-modal" closedby="any" aria-labelledby="person-modal-title"></dialog>
+

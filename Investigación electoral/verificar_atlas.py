@@ -1,5 +1,10 @@
-import json,csv,sys,hashlib,xml.etree.ElementTree as ET,importlib.util
+import argparse,json,csv,sys,hashlib,xml.etree.ElementTree as ET,importlib.util
 from pathlib import Path
+
+parser=argparse.ArgumentParser(description='Verifica integridad de datos, mapas y fuentes de Investigación electoral.')
+parser.add_argument('--require-pdfs',action='store_true',help='Exigir presencia local y verificación SHA-256 de todos los PDF fuente.')
+args=parser.parse_args()
+
 B=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('consulta',B/'consultar_atlas.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 d=json.loads((B/'datos/atlas_parlamentario.json').read_text(encoding='utf-8'));g=d['gestiones'];assert len(g)==11
@@ -20,8 +25,21 @@ for x in g:
  for src in x['fuentes']:assert src['fuente_id'] in d['fuentes']
  assert (B/x['mapa']).is_file()
  ET.parse((B/x['mapa']).with_suffix('.svg'))
+verified_pdfs=0
+missing_pdfs=[]
 for src in d['fuentes'].values():
- if 'archivo' in src:assert hashlib.sha256((B/src['archivo']).read_bytes()).hexdigest()==src['sha256']
+ if 'archivo' in src:
+  pdf_path=B/src['archivo']
+  if pdf_path.is_file():
+   assert hashlib.sha256(pdf_path.read_bytes()).hexdigest()==src['sha256'],f"SHA-256 distinto en {src['archivo']}"
+   verified_pdfs+=1
+  else:
+   missing_pdfs.append(src['archivo'])
+if missing_pdfs:
+ if args.require_pdfs:
+  print(f"ERROR: faltan {len(missing_pdfs)} PDF fuente locales requeridos por --require-pdfs: {', '.join(missing_pdfs)}",file=sys.stderr)
+  sys.exit(1)
+ print(f"AVISO: se omitieron {len(missing_pdfs)} PDF fuente locales ausentes (excluidos de Git). Usa --require-pdfs para exigir su verificación SHA-256.",file=sys.stderr)
 with (B/'datos/bancadas_por_gestion.csv').open(encoding='utf-8-sig',newline='') as f:
  rows=list(csv.DictReader(f));assert len(rows)==sum(len(x['organizaciones_electorales']) for x in g)
  for x in g:
@@ -36,4 +54,5 @@ assert sum(v['especiales'].values())==7
 for p in g[-1]['organizaciones_electorales']:
  assert p['senadores']==v['senadores'].get(p['sigla'],0)
  assert p['diputados']==sum(v[k].get(p['sigla'],0) for k in ['uninominales','plurinominales','especiales'])
-print('CORRECTO:',len(files),'JSON; 45 consultas anuales; 11 gestiones; 99 repartos departamentales; CSV; 22 mapas; sumas de cámaras; cotejo de tablas oficiales 2025; integridad de fuentes.')
+pdf_note=f"{verified_pdfs} PDF verificados" if not missing_pdfs else f"{verified_pdfs} PDF verificados, {len(missing_pdfs)} omitidos por ausencia local"
+print('CORRECTO:',len(files),'JSON; 45 consultas anuales; 11 gestiones; 99 repartos departamentales; CSV; 22 mapas; sumas de cámaras; cotejo de tablas oficiales 2025;',pdf_note+'.')

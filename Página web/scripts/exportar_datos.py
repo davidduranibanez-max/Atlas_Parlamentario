@@ -1,12 +1,12 @@
 """Exporta la base local de sólo lectura a JSON estático. No requiere paquetes."""
 from sanitizar_publicacion import sanitizar
-import argparse, csv, hashlib, json, re, sqlite3, unicodedata
+import argparse, csv, hashlib, json, os, re, sqlite3, unicodedata
 from pathlib import Path
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SOURCE = Path('/mnt/e/Exsecutor000/Bases de datos/Asamblea Legislativa') if Path('/mnt/e').exists() else Path('E:/Exsecutor000/Bases de datos/Asamblea Legislativa')
+PUBLIC_ORIGIN_LABEL = 'Fuentes oficiales OEP/TSE y portales ALP (copia pública saneada)'
 
 def normal(value):
     return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', value or '').encode('ascii','ignore').decode().lower())
@@ -105,11 +105,15 @@ def export(source):
     stamp(source/'control_calidad.csv')
     stamp(source/'incidencias.csv')
     write(target/'manifest.json',{'version':1,'fecha_exportacion':datetime.now(timezone.utc).isoformat(),'cobertura':'1982–2026','gestiones':[{'id':p['id'],'periodo':p['periodo'],'eleccion':p['eleccion_origen']['anio'],'archivo':f'data/gestiones/{p["id"]}.json'} for p in periods],'anios':annual,'fuentes':atlas['fuentes'],'nomina_fuentes':sources,'total_registros':len(allrows),'enriquecimientos_portal':total_matched,'snapshot_portal':metadata.get('snapshot_utc')})
-    write(target/'control_calidad.json',{'gestiones':report,'origen':str(source),'hashes_sha256':hashes,'snapshot_portal':metadata,'enriquecimientos_portal':total_matched,'criterio':'Nóminas por legislatura como origen; consolidado no utilizado porque puede diferir de archivos actualizados. Conserva todas las filas y siglas originales. No reconstruye cambios de bancada año a año.'})
+    write(target/'control_calidad.json',{'gestiones':report,'origen':PUBLIC_ORIGIN_LABEL,'hashes_sha256':hashes,'snapshot_portal':metadata,'enriquecimientos_portal':total_matched,'criterio':'Nóminas por legislatura como origen; consolidado no utilizado porque puede diferir de archivos actualizados. Conserva todas las filas y siglas originales. No reconstruye cambios de bancada año a año.'})
     for name in ['fuentes','incidencias','control_calidad']:write(target/f'{name}_origen.json',read_csv(source/f'{name}.csv'))
     connection.close()
     print(f'{len(periods)} gestiones · {len(annual)} años · {len(allrows)} registros · {total_matched} fichas enriquecidas. Fuentes intactas.')
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--origen',type=Path,default=DEFAULT_SOURCE)
-    export(p.parse_args().origen.resolve())
+    p=argparse.ArgumentParser(description='Exporta la base documental local a JSON públicos saneados.')
+    p.add_argument('--fuente-alp','--origen',dest='fuente_alp',type=Path,default=Path(os.environ['ATLAS_FUENTE_ALP']) if os.environ.get('ATLAS_FUENTE_ALP') else None,help='Carpeta de la base documental ALP (o variable de entorno ATLAS_FUENTE_ALP).')
+    args=p.parse_args()
+    if args.fuente_alp is None:
+        p.error('Indica la carpeta documental mediante --fuente-alp o la variable de entorno ATLAS_FUENTE_ALP.')
+    export(args.fuente_alp.resolve())

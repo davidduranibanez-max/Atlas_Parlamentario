@@ -1,3 +1,0 @@
-# Directivas de ambas cámaras
-
-13 de diciembre de 2026, 14:05 de Bolivia. Se cotejaron las series históricas de presidencias con prensa y las noticias de ambas cámaras. Se incluyen 114 fichas para 1982–2026. Los registros con solo año indican titularidad, sin atribuir un día de elección. La directiva saliente remite al acto anterior y se conserva por separado en los años de transición. El período corresponde a la cámara que votó, incluidas las sesiones preparatorias. Los cargos adicionales aparecen donde se identificaron en la fuente enlazada. Faltan actas y nóminas completas de varias gestiones históricas.

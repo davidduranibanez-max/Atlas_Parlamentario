@@ -1,0 +1,104 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "pattern": "^suceso-[0-9]+$"
+      }
+    },
+    {
+      "name": "fecha",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+      }
+    },
+    {
+      "name": "fecha_fin",
+      "type": "string",
+      "constraints": {
+        "required": false,
+        "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+      }
+    },
+    {
+      "name": "tipo",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "censura",
+          "economico",
+          "internacional",
+          "politico",
+          "social"
+        ]
+      }
+    },
+    {
+      "name": "naturaleza",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "balance_anual",
+          "hito",
+          "proceso"
+        ]
+      }
+    },
+    {
+      "name": "precision",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "anio",
+          "dia",
+          "intervalo",
+          "mes"
+        ]
+      }
+    },
+    {
+      "name": "titulo",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "format": "uri",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fuente_fecha",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "nota_fecha",
+      "type": "string",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "revisado",
+      "type": "date",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

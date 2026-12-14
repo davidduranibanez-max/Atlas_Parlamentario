@@ -1,0 +1,12 @@
+gestion_id,eleccion_origen,periodo_ejercicio,anio_inicio_ejercicio,anio_fin_ejercicio,fin_es_previsto,institucion,diputados_titulares,senadores_titulares,registros_nomina,personas_con_nombre,incidencias_count,diferencias_reparto_count
+bo-eleccion-1980,1980,1982–1985,1982,1985,false,Congreso Nacional,130,27,157,156,1,0
+bo-eleccion-1985,1985,1985–1989,1985,1989,false,Congreso Nacional,130,27,157,157,0,0
+bo-eleccion-1989,1989,1989–1993,1989,1993,false,Congreso Nacional,130,27,157,157,0,0
+bo-eleccion-1993,1993,1993–1997,1993,1997,false,Congreso Nacional,130,27,157,157,0,1
+bo-eleccion-1997,1997,1997–2002,1997,2002,false,Congreso Nacional,130,27,157,156,1,2
+bo-eleccion-2002,2002,2002–2006,2002,2006,false,Congreso Nacional,130,27,157,156,1,0
+bo-eleccion-2005,2005,2006–2010,2006,2010,false,Congreso Nacional,130,27,157,157,0,0
+bo-eleccion-2009,2009,2010–2015,2010,2015,false,Asamblea Legislativa Plurinacional,130,36,332,328,4,0
+bo-eleccion-2014,2014,2015–2020,2015,2020,false,Asamblea Legislativa Plurinacional,130,36,166,166,0,0
+bo-eleccion-2020,2020,2020–2025,2020,2025,false,Asamblea Legislativa Plurinacional,130,36,332,331,1,0
+bo-eleccion-2025,2025,2025–2030,2025,2030,true,Asamblea Legislativa Plurinacional,130,36,332,325,7,1

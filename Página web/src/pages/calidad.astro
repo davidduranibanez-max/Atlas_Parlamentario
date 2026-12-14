@@ -1,0 +1,361 @@
+---
+import AtlasLayout from '../layouts/AtlasLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import manifest from '../../public/data/manifest.json';
+import quality from '../../public/data/control_calidad.json';
+import originCoverage from '../../public/data/control_calidad_origen.json';
+import originIssues from '../../public/data/incidencias_origen.json';
+import venues from '../../public/data/recintos.json';
+import {safeURL} from '../lib/model.js';
+
+const base=import.meta.env.BASE_URL.endsWith('/')?import.meta.env.BASE_URL:`${import.meta.env.BASE_URL}/`;
+const gestionModules=import.meta.glob('../../public/data/gestiones/*.json',{eager:true}) as Record<string,{default?:{personas?:Array<{ci?:string}>},personas?:Array<{ci?:string}>}>;
+let omittedCICount=0;
+for(const mod of Object.values(gestionModules)){
+ const data=mod.default||mod;
+ for(const p of data.personas||[]){
+  if(String(p.ci||'').toLowerCase().includes('omitida'))omittedCICount++;
+ }
+}
+
+const qualityByTerm=new Map(quality.gestiones.map(g=>[g.legislatura,g]));
+const coverageRows=originCoverage.map(row=>{
+ const summary=qualityByTerm.get(row.legislatura);
+ const diffCount=summary?.diferencias_reparto?.filter(d=>{
+  const cam=row.camara==='Senado'?'Senadores':row.camara;
+  return d.camara===cam;
+ }).length||0;
+ return {
+  ...row,
+  registros_legislatura:summary?.registros??0,
+  personas_con_nombre:summary?.personas_con_nombre??0,
+  incidencias_legislatura:summary?.incidencias??0,
+  diferencias_camara:diffCount
+ };
+});
+
+const coverageTerms=[...new Set(coverageRows.map(r=>r.legislatura))];
+const coverageChambers=[...new Set(coverageRows.map(r=>r.camara))];
+const issueTerms=[...new Set(originIssues.map(r=>r.legislatura))];
+const issueStatuses=[...new Set(originIssues.map(r=>r.estado_registro).filter(Boolean))];
+const hashEntries=Object.entries(quality.hashes_sha256||{});
+const repartoDiffs=quality.gestiones.flatMap(g=>(g.diferencias_reparto||[]).map(d=>{
+ const parties=[...new Set([...Object.keys(d.nomina||{}),...Object.keys(d.asignacion_electoral||{})])].sort((a,b)=>(d.asignacion_electoral?.[b]||0)-(d.asignacion_electoral?.[a]||0)||a.localeCompare(b,'es'));
+ return {
+  legislatura:g.legislatura,
+  camara:d.camara,
+  rows:parties.map(party=>{
+   const nom=d.nomina?.[party]??0;
+   const elec=d.asignacion_electoral?.[party]??0;
+   return {party,nom,elec,delta:nom-elec};
+  })
+ };
+}));
+
+const fmtNum=n=>new Intl.NumberFormat('es-BO').format(n);
+const fmtDate=v=>{
+ if(!v)return 'No consignada';
+ try{return new Intl.DateTimeFormat('es-BO',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(v));}
+ catch{return v;}
+};
+---
+<AtlasLayout
+ title="Cobertura y control de calidad | Atlas parlamentario de Bolivia (1982–2026)"
+ description="Auditoría de cobertura por legislatura y cámara, 13 incidencias documentadas, metodología de recintos históricos y 15 huellas SHA-256 verificadas del Atlas parlamentario de Bolivia."
+>
+ <Header />
+ <main id="contenido" class="module-page quality-page">
+  <section class="page-intro">
+   <div class="section-top">
+    <div>
+     <p class="section-label">AUDITORÍA Y TRAZABILIDAD</p>
+     <h1>Cobertura y control de calidad</h1>
+    </div>
+    <div class="page-actions">
+     <a class="pill-button" href={`${base}legislacion/`} data-atlas-route>Catálogo legislativo</a>
+     <a class="modal-action-btn" href={`${base}fuentes/`} data-atlas-route>Fuentes y metodología</a>
+    </div>
+   </div>
+   <p class="page-lead">Esta vista presenta los controles de cobertura, las incidencias de origen conservadas sin alterar, los criterios de recintos históricos y las huellas SHA-256 verificadas de toda la serie 1982–2026.</p>
+  </section>
+
+  <section class="quality-section" aria-label="Indicadores generales de cobertura y calidad">
+   <div class="kpi-strip">
+    <div class="kpi-card"><span class="kpi-label">Legislaturas cubiertas</span><strong>{manifest.gestiones.length}</strong><small>1982–2030 · {manifest.anios.length} cortes anuales</small></div>
+    <div class="kpi-card"><span class="kpi-label">Registros parlamentarios</span><strong>{fmtNum(manifest.total_registros)}</strong><small>Titulares, suplentes e incidencias</small></div>
+    <div class="kpi-card"><span class="kpi-label">Fichas portal 2025–2030</span><strong>{fmtNum(quality.enriquecimientos_portal)}</strong><small>Captura {fmtDate(quality.snapshot_portal?.snapshot_utc)}</small></div>
+    <div class="kpi-card"><span class="kpi-label">CIs omitidas en público</span><strong>{fmtNum(omittedCICount)}</strong><small>Privacidad garantizada</small></div>
+    <div class="kpi-card"><span class="kpi-label">Incidencias documentadas</span><strong>{originIssues.length}</strong><small>Conservadas con trazabilidad</small></div>
+    <div class="kpi-card"><span class="kpi-label">Hashes SHA-256</span><strong>{hashEntries.length}</strong><small>Fuentes verificadas</small></div>
+   </div>
+  </section>
+
+  <section class="quality-section" id="cobertura" aria-labelledby="cobertura-heading">
+   <div class="quality-section-head">
+    <h2 id="cobertura-heading">Cobertura por legislatura y cámara</h2>
+    <p>Cruce entre el control de origen ({originCoverage.length} filas de cámara por legislatura) y el resumen consolidado de registros publicados.</p>
+   </div>
+   <div class="catalog-controls">
+    <label for="quality-term"><span>Legislatura</span>
+     <select id="quality-term">
+      <option value="">Todas ({coverageTerms.length})</option>
+      {coverageTerms.slice().reverse().map(term=><option value={term}>{term}</option>)}
+     </select>
+    </label>
+    <label for="quality-chamber"><span>Cámara</span>
+     <select id="quality-chamber">
+      <option value="">Ambas cámaras</option>
+      {coverageChambers.map(c=><option value={c}>{c}</option>)}
+     </select>
+    </label>
+    <label class="checkbox-filter" for="quality-only-issues">
+     <input id="quality-only-issues" type="checkbox">
+     <span>Solo legislaturas con incidencias o diferencias de reparto</span>
+    </label>
+    <p id="quality-coverage-count" class="modal-filter-count" role="status">Mostrando {coverageRows.length} de {coverageRows.length} filas</p>
+   </div>
+   <div class="context-table-wrap quality-table-wrap" tabindex="0" role="region" aria-labelledby="cobertura-heading">
+    <table class="atlas-table modal-table" id="quality-coverage-table">
+     <thead>
+      <tr>
+       <th scope="col">Legislatura</th>
+       <th scope="col">Cámara</th>
+       <th scope="col" class="num-cell">Titulares (reg. / esp.)</th>
+       <th scope="col" class="num-cell">Suplentes</th>
+       <th scope="col" class="num-cell">Con nombre (leg.)</th>
+       <th scope="col" class="num-cell">Incidencias (leg.)</th>
+       <th scope="col">Control</th>
+       <th scope="col">Nota de cobertura</th>
+      </tr>
+     </thead>
+     <tbody>
+      {coverageRows.map(row=>(
+       <tr data-term={row.legislatura} data-chamber={row.camara} data-has-alert={row.incidencias_legislatura>0||row.diferencias_camara>0?'true':'false'}>
+        <th scope="row">{row.legislatura}</th>
+        <td>{row.camara}</td>
+        <td class="num-cell">{row.titulares_registros} / {row.titulares_esperados}</td>
+        <td class="num-cell">{row.suplentes_registros}</td>
+        <td class="num-cell">{row.personas_con_nombre} / {row.registros_legislatura}</td>
+        <td class="num-cell">
+         {row.incidencias_legislatura}
+         {row.diferencias_camara>0&&<span class="status-badge status-warn">Reparto</span>}
+        </td>
+        <td><span class="status-badge status-ok">{row.control_titulares}</span></td>
+        <td>{row.nota}</td>
+       </tr>
+      ))}
+     </tbody>
+    </table>
+   </div>
+
+   {repartoDiffs.length>0&&(
+    <details class="quality-disclosure" open>
+     <summary>Diferencias entre nómina nominal y asignación electoral oficial ({repartoDiffs.length})</summary>
+     {repartoDiffs.map(diff=>(
+      <div class="reparto-block">
+       <p class="modal-muted"><strong>{diff.legislatura} · {diff.camara}</strong>: la nómina individual publicada presenta registros sin bancada consignada; el reparto electoral oficial del OEP/TSE se conserva intacto en la columna de asignación.</p>
+       <div class="context-table-wrap" tabindex="0" role="region" aria-label={`Diferencias de reparto ${diff.legislatura} ${diff.camara}`}>
+        <table class="atlas-table modal-table">
+         <thead>
+          <tr>
+           <th scope="col">Bancada / categoría</th>
+           <th scope="col" class="num-cell">Nómina nominal</th>
+           <th scope="col" class="num-cell">Asignación electoral</th>
+           <th scope="col" class="num-cell">Diferencia</th>
+          </tr>
+         </thead>
+         <tbody>
+          {diff.rows.map(item=>(
+           <tr>
+            <th scope="row">{item.party}</th>
+            <td class="num-cell">{item.nom}</td>
+            <td class="num-cell">{item.elec}</td>
+            <td class="num-cell">{item.delta>0?`+${item.delta}`:item.delta}</td>
+           </tr>
+          ))}
+         </tbody>
+        </table>
+       </div>
+      </div>
+     ))}
+    </details>
+   )}
+  </section>
+
+  <section class="quality-section" id="incidencias" aria-labelledby="incidencias-heading">
+   <div class="quality-section-head">
+    <h2 id="incidencias-heading">Incidencias documentadas ({originIssues.length})</h2>
+    <p>Registros con omisiones, vacantes o inconsistencias presentes en las tablas oficiales de origen. No se inventan nombres ni se eliminan curules.</p>
+   </div>
+   <div class="catalog-controls">
+    <label for="issues-search"><span>Buscar incidencia</span>
+     <input id="issues-search" type="search" placeholder="Código, departamento, observación, fuente…">
+    </label>
+    <label for="issues-term"><span>Legislatura</span>
+     <select id="issues-term">
+      <option value="">Todas</option>
+      {issueTerms.map(t=><option value={t}>{t}</option>)}
+     </select>
+    </label>
+    <label for="issues-status"><span>Estado del registro</span>
+     <select id="issues-status">
+      <option value="">Todos</option>
+      {issueStatuses.map(s=><option value={s}>{s}</option>)}
+     </select>
+    </label>
+    <p id="issues-count" class="modal-filter-count" role="status">Mostrando {originIssues.length} de {originIssues.length} incidencias</p>
+   </div>
+   <div class="context-table-wrap quality-table-wrap" tabindex="0" role="region" aria-labelledby="incidencias-heading">
+    <table class="atlas-table modal-table" id="quality-issues-table">
+     <thead>
+      <tr>
+       <th scope="col">Registro</th>
+       <th scope="col">Legislatura</th>
+       <th scope="col">Cámara / Condición</th>
+       <th scope="col">Departamento / Bancada</th>
+       <th scope="col">Estado</th>
+       <th scope="col">Observación documentada</th>
+       <th scope="col">Fuente</th>
+      </tr>
+     </thead>
+     <tbody>
+      {originIssues.map(item=>(
+       <tr
+        data-term={item.legislatura}
+        data-status={item.estado_registro}
+        data-search={[item.registro_id,item.legislatura,item.camara,item.departamento,item.circunscripcion,item.partido_sigla,item.nombre_fuente,item.estado_registro,item.observaciones,item.fuente_id].join(' ').toLowerCase()}
+       >
+        <th scope="row"><code>{item.registro_id}</code></th>
+        <td>{item.legislatura}</td>
+        <td>{item.camara}<br><small class="cell-subtle">{item.condicion} · {item.tipo_escanio}</small></td>
+        <td>{item.departamento}<br><small class="cell-subtle">{item.partido_sigla||'Sin bancada'}</small></td>
+        <td><span class="status-badge status-warn">{item.estado_registro}</span></td>
+        <td>{item.observaciones||item.nombre_fuente||'Sin observación adicional'}</td>
+        <td>
+         {safeURL(item.fuente_url)?<a href={safeURL(item.fuente_url)} target="_blank" rel="noopener noreferrer">{item.fuente_id} (p. {item.fuente_pagina||'s/n'}) ↗</a>:`${item.fuente_id} (p. ${item.fuente_pagina||'s/n'})`}
+        </td>
+       </tr>
+      ))}
+     </tbody>
+    </table>
+   </div>
+  </section>
+
+  <section class="quality-section" id="recintos" aria-labelledby="recintos-heading">
+   <div class="quality-section-head">
+    <h2 id="recintos-heading">Metodología de recintos históricos</h2>
+    <p>Criterios cartográficos aplicados para representar la sede histórica del Palacio Legislativo (1982–2020) y la nueva sede de la Asamblea Legislativa Plurinacional (desde agosto de 2021).</p>
+   </div>
+   <div class="quality-cards-grid">
+    <article class="editorial-card">
+     <h3>Criterio temporal</h3>
+     <p>{venues.criterio}</p>
+    </article>
+    <article class="editorial-card">
+     <h3>Método de medición</h3>
+     <p>{venues.metodo}</p>
+    </article>
+    <article class="editorial-card">
+     <h3>Alcance y variantes</h3>
+     <p>{venues.alcance}</p>
+     <div class="chip-row">
+      {(venues.variantes||[]).map(v=><span class="modal-meta-chip">{v}</span>)}
+     </div>
+    </article>
+    <article class="editorial-card">
+     <h3>Referencias y fuentes del traslado</h3>
+     <ul class="clean-link-list">
+      {safeURL(venues.referencia_visual)&&<li><a href={safeURL(venues.referencia_visual)} target="_blank" rel="noopener noreferrer">Referencia visual de recintos históricos (2014) ↗</a></li>}
+      {safeURL(venues.referencia_senado27)&&<li><a href={safeURL(venues.referencia_senado27)} target="_blank" rel="noopener noreferrer">Referencia histórica del Senado de 27 escaños (2005) ↗</a></li>}
+      {(venues.fuentes_traslado||[]).filter(u=>safeURL(u)).map((u,idx)=><li><a href={safeURL(u)} target="_blank" rel="noopener noreferrer">Nota oficial de Diputados sobre el traslado de sede ({idx+1}) ↗</a></li>)}
+     </ul>
+    </article>
+   </div>
+  </section>
+
+  <section class="quality-section" id="integridad" aria-labelledby="integridad-heading">
+   <div class="quality-section-head">
+    <h2 id="integridad-heading">Verificación de integridad (SHA-256) y captura del portal</h2>
+    <p>Criterio de exportación y huellas criptográficas de solo lectura de las fuentes de origen verificadas al generar esta copia pública.</p>
+   </div>
+   <div class="editorial-card integrity-context">
+    <dl class="person-facts integrity-facts">
+     <div><dt>Origen declarado</dt><dd>{quality.origen}</dd></div>
+     <div><dt>Criterio de publicación</dt><dd>{quality.criterio}</dd></div>
+     <div><dt>Captura del portal</dt><dd>{fmtDate(quality.snapshot_portal?.snapshot_utc)} · Período {quality.snapshot_portal?.periodo_constitucional}</dd></div>
+     <div><dt>Legislatura observada</dt><dd>{quality.snapshot_portal?.legislatura_observada} (inicio {quality.snapshot_portal?.inicio_periodo})</dd></div>
+     <div><dt>Política de votos</dt><dd>{quality.snapshot_portal?.politica_votos}</dd></div>
+     <div><dt>Privacidad de CI</dt><dd>{fmtNum(omittedCICount)} registros con CI omitida en esta copia pública</dd></div>
+    </dl>
+   </div>
+   <div class="context-table-wrap quality-table-wrap" tabindex="0" role="region" aria-label="Tabla de huellas criptográficas SHA-256">
+    <table class="atlas-table modal-table">
+     <thead>
+      <tr>
+       <th scope="col">Archivo fuente verificado</th>
+       <th scope="col">Huella SHA-256</th>
+       <th scope="col">Estado</th>
+      </tr>
+     </thead>
+     <tbody>
+      {hashEntries.map(([file,hash])=>(
+       <tr>
+        <th scope="row"><code>{file}</code></th>
+        <td><code class="hash-code">{hash}</code></td>
+        <td><span class="status-badge status-ok">Verificado</span></td>
+       </tr>
+      ))}
+     </tbody>
+    </table>
+   </div>
+  </section>
+ </main>
+ <Footer />
+</AtlasLayout>
+<script>
+ import {normalize} from '../lib/model.js';
+ const termSelect=document.querySelector<HTMLSelectElement>('#quality-term');
+ const chamberSelect=document.querySelector<HTMLSelectElement>('#quality-chamber');
+ const onlyIssues=document.querySelector<HTMLInputElement>('#quality-only-issues');
+ const covCount=document.querySelector<HTMLElement>('#quality-coverage-count');
+ const covRows=[...document.querySelectorAll<HTMLTableRowElement>('#quality-coverage-table tbody tr')];
+
+ function filterCoverage(){
+  let shown=0;
+  for(const row of covRows){
+   const match=(!termSelect?.value||row.dataset.term===termSelect.value)&&
+    (!chamberSelect?.value||row.dataset.chamber===chamberSelect.value)&&
+    (!onlyIssues?.checked||row.dataset.hasAlert==='true');
+   row.hidden=!match;
+   if(match)shown++;
+  }
+  if(covCount)covCount.textContent=`Mostrando ${shown} de ${covRows.length} filas`;
+ }
+ termSelect?.addEventListener('change',filterCoverage);
+ chamberSelect?.addEventListener('change',filterCoverage);
+ onlyIssues?.addEventListener('change',filterCoverage);
+
+ const issueSearch=document.querySelector<HTMLInputElement>('#issues-search');
+ const issueTerm=document.querySelector<HTMLSelectElement>('#issues-term');
+ const issueStatus=document.querySelector<HTMLSelectElement>('#issues-status');
+ const issueCount=document.querySelector<HTMLElement>('#issues-count');
+ const issueRows=[...document.querySelectorAll<HTMLTableRowElement>('#quality-issues-table tbody tr')];
+
+ function filterIssues(){
+  const q=normalize((issueSearch?.value||'').trim());
+  let shown=0;
+  for(const row of issueRows){
+   const hay=normalize(row.dataset.search||'');
+   const match=(!issueTerm?.value||row.dataset.term===issueTerm.value)&&
+    (!issueStatus?.value||row.dataset.status===issueStatus.value)&&
+    (!q||hay.includes(q));
+   row.hidden=!match;
+   if(match)shown++;
+  }
+  if(issueCount)issueCount.textContent=`Mostrando ${shown} de ${issueRows.length} incidencias`;
+ }
+ issueSearch?.addEventListener('input',filterIssues);
+ issueTerm?.addEventListener('change',filterIssues);
+ issueStatus?.addEventListener('change',filterIssues);
+</script>

@@ -1,0 +1,50 @@
+code,label,parent_code,valid_from,valid_to,notes
+ADN,Acción Democrática Nacionalista,PARTIDO,1980-06-29,2006-01-20,"Participó en 1980, 1985, 1989 y 2002; encabezó alianza ADN-NFR-PDC en 1997"
+ADN-NFR-PDC,Alianza ADN – NFR – PDC,ALIANZA,1997-06-01,2002-08-06,"Coalición electoral de 1997 (32 diputados, 11 senadores)"
+AP-1993,Acuerdo Patriótico (MIR – ADN),ALIANZA,1993-06-06,1997-08-06,"Sigla AP en 1993 (35 diputados, 8 senadores); distinta a AP-2025 Alianza Popular"
+AP-2025,Alianza Popular,ALIANZA,2025-08-17,,"Sigla AP en 2025 (8 diputados, 0 senadores); distinta a AP-1993 Acuerdo Patriótico"
+APB-SÚMATE,Autonomía Para Bolivia – Súmate,PARTIDO,2025-08-17,,"Organización electa en 2025 (5 diputados, 1 senador); variante nominal APB SÚMATE"
+ARBOL,Alianza Renovadora Boliviana,PARTIDO,1993-06-06,1997-08-06,1 diputado en las elecciones generales de 1993
+AS,Alianza Social,PARTIDO,2009-12-06,2015-01-18,2 diputados en las elecciones generales de 2009
+ASD,Alternativa al Socialismo Democrático,PARTIDO,1993-06-06,1997-08-06,1 diputado en las elecciones generales de 1993
+BIA-YUQUI,Consejo Indígena Yuqui Bia Recuate,NACION_INDIGENA,2025-08-17,,1 diputado especial IOC en 2025; variante nominal BIA YUQUI
+CC,Comunidad Ciudadana,ALIANZA,2020-10-18,2025-11-04,"Alianza opositora en 2020 (39 diputados, 11 senadores)"
+CONDEPA,Conciencia de Patria,PARTIDO,1989-05-07,1997-08-06,Representación en 1989 y 1993; en 1997 concurrió como CONDEPA-MP
+CONDEPA-MP,Conciencia de Patria – Movimiento Patriótico,ALIANZA,1997-06-01,2002-08-06,"Denominación electoral de CONDEPA en 1997 (19 diputados, 3 senadores)"
+CREEMOS,Alianza Creemos,ALIANZA,2020-10-18,2025-11-04,"Alianza en 2020 (16 diputados, 4 senadores)"
+EJE,Eje de Convergencia Patriótica,PARTIDO,1993-06-06,1997-08-06,1 diputado en las elecciones generales de 1993
+FDR,Frente Democrático Revolucionario – Nueva Alternativa,ALIANZA,1980-06-29,1985-08-06,5 diputados en la elección general de 1980
+FPU,Frente del Pueblo Unido,ALIANZA,1985-07-14,1989-08-06,4 diputados en la elección general de 1985
+FSB,Falange Socialista Boliviana,PARTIDO,1980-06-29,1989-08-06,3 diputados en 1980 y 3 en 1985; integró UCS-FSB en 2002
+IU,Izquierda Unida,ALIANZA,1989-05-07,2002-08-06,10 diputados en 1989 y 4 diputados uninominales en 1997
+LIBRE,Alianza Libertad y Democracia,ALIANZA,2025-08-17,,"Segunda fuerza en 2025 (39 diputados, 12 senadores)"
+MAS,Movimiento al Socialismo,PARTIDO,2002-06-30,2009-12-06,Sigla en tablas OEP 2002 y 2005 antes de consolidarse como MAS-IPSP desde 2009
+MAS-IPSP,Movimiento al Socialismo – Instrumento Político por la Soberanía de los Pueblos,PARTIDO,2009-12-06,,"Sigla oficial desde 2009 (2009, 2014, 2020 y 2025); variante nominal MAS IPSP"
+MBL,Movimiento Bolivia Libre,PARTIDO,1993-06-06,2002-08-06,7 diputados en 1993 y 5 en 1997; integró MNR-MBL en 2002
+MIP,Movimiento Indígena Pachakuti,PARTIDO,2002-06-30,2006-01-20,6 diputados en las elecciones generales de 2002
+MIR,Movimiento de la Izquierda Revolucionaria,PARTIDO,1985-07-14,1993-08-06,Representación propia en 1985 y 1989; integró AP-1993 en 1993
+MIR-NM,Movimiento de la Izquierda Revolucionaria – Nueva Mayoría,ALIANZA,1997-06-01,2002-08-06,"Denominación en 1997 (23 diputados, 7 senadores)"
+MIR-NM-FRI,Alianza MIR – Nueva Mayoría – FRI,ALIANZA,2002-06-30,2006-01-20,"Coalición electoral en 2002 (26 diputados, 5 senadores)"
+MITKA,Movimiento Indio Tupak Katari,PARTIDO,1980-06-29,1985-08-06,1 diputado en la elección general de 1980
+MITKA-1,Movimiento Indio Tupak Katari – 1,PARTIDO,1980-06-29,1985-08-06,1 diputado en la elección general de 1980
+MNR,Movimiento Nacionalista Revolucionario,PARTIDO,1980-06-29,2010-01-20,"Sigla propia en 1980, 1985, 1989 y 2005; encabezó alianzas en 1993, 1997 y 2002"
+MNR-MBL,Alianza MNR – MBL,ALIANZA,2002-06-30,2006-01-20,"Coalición en 2002 (36 diputados, 11 senadores)"
+MNR-MRTKL,Alianza MNR – MRTKL,ALIANZA,1993-06-06,2002-08-06,"Coalición en 1993 (52 dip, 17 sen) y 1997 (26 dip, 4 sen)"
+MNRI,Movimiento Nacionalista Revolucionario de Izquierda,PARTIDO,1985-07-14,1989-08-06,8 diputados en 1985; previamente integrante de UDP en 1980
+MNRU,Movimiento Nacionalista Revolucionario Unido,PARTIDO,1980-06-29,1985-08-06,2 diputados en la elección general de 1980
+MNRV,Movimiento Nacionalista Revolucionario Vanguardia,PARTIDO,1985-07-14,1989-08-06,6 diputados en la elección general de 1985
+MRTKL,Movimiento Revolucionario Tupak Katari de Liberación,PARTIDO,1985-07-14,1989-08-06,2 diputados en 1985; posteriormente en alianza MNR-MRTKL (1993-1997)
+NFR,Nueva Fuerza Republicana,PARTIDO,2002-06-30,2006-01-20,25 diputados y 2 senadores en 2002; integró ADN-NFR-PDC en 1997
+PDC,Partido Demócrata Cristiano,PARTIDO,1985-07-14,,"Representación propia en 1985 (3 dip), 2014 (10 dip, 2 sen) y 2025 (49 dip, 16 sen)"
+PODEMOS,Poder Democrático Social,ALIANZA,2005-12-18,2010-01-20,"Agrupación opositora en 2005 (43 diputados, 13 senadores)"
+PPB-CN,Plan Progreso para Bolivia – Convergencia Nacional,ALIANZA,2009-12-06,2015-01-18,"Alianza en 2009 (37 diputados, 10 senadores); variante nominal PPB-CONVERGENCIA"
+PRA,Partido Revolucionario Auténtico,PARTIDO,1980-06-29,1985-08-06,3 diputados en la elección general de 1980
+PS,Partido Socialista,PARTIDO,2002-06-30,2006-01-20,1 diputado en las elecciones generales de 2002
+PS-1,Partido Socialista Uno,PARTIDO,1980-06-29,1989-08-06,10 diputados y 1 senador en 1980; 5 diputados en 1985
+UCS,Unidad Cívica Solidaridad,PARTIDO,1993-06-06,2002-08-06,20 dip/1 sen en 1993 y 21 dip/2 sen en 1997; integró UCS-FSB en 2002
+UCS-FSB,Alianza UCS – FSB,ALIANZA,2002-06-30,2006-01-20,Coalición en 2002 (5 diputados)
+UD,Unidad Demócrata,ALIANZA,2014-10-12,2020-11-04,"Alianza en 2014 (32 diputados, 9 senadores)"
+UDP,Unidad Democrática y Popular,ALIANZA,1980-06-29,1985-08-06,"Coalición ganadora en 1980 (47 diputados, 10 senadores)"
+UN,Frente de Unidad Nacional,PARTIDO,2005-12-18,2010-01-20,8 diputados y 1 senador en 2005; concurrió como UN-CP en 2009
+UN-CP,Unidad Nacional – Consenso Popular,ALIANZA,2009-12-06,2015-01-18,Alianza en 2009 (3 diputados)
+UNIDAD,Alianza Unidad,ALIANZA,2025-08-17,,"Alianza electa en 2025 (26 diputados, 7 senadores)"

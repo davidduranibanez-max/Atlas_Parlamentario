@@ -4,22 +4,29 @@ const links=[['','Asamblea'],['eventos/','Eventos'],['sistema-electoral/','Siste
 ---
 <header class="atlas-header">
  <a class="atlas-brand" href={base} data-atlas-route aria-label="Inicio del Atlas parlamentario"><span>Atlas parlamentario<small>Bolivia</small></span></a>
- <nav aria-label="Navegación principal">
+ <nav aria-label="Principal">
   {links.map(([path,label])=><a href={base+path} data-atlas-route aria-current={Astro.url.pathname===base+path?'page':undefined}>{label}</a>)}
  </nav>
  <button class="theme-control" id="theme-toggle" type="button" aria-label="Activar tema oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 13.5A8.6 8.6 0 0 1 10.5 3.5 8.5 8.5 0 1 0 20.5 13.5Z" stroke="currentColor" stroke-width="1.5"/></svg></button>
 </header>
 <script>
  const button=document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+ const themeMeta=document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
  function labelTheme(){
   const dark=document.documentElement.classList.contains('dark');
   button.setAttribute('aria-pressed',String(dark));
   button.setAttribute('aria-label',dark?'Activar tema claro':'Activar tema oscuro');
+  themeMeta?.setAttribute('content',dark?'#101216':'#faf9f5');
  }
  labelTheme();
  button.addEventListener('click',()=>{
   document.documentElement.classList.toggle('dark');
   try{localStorage.setItem('atlas-theme',document.documentElement.classList.contains('dark')?'dark':'light');}catch{}
+  labelTheme();
+ });
+ window.addEventListener('storage',event=>{
+  if(event.key!=='atlas-theme')return;
+  document.documentElement.classList.toggle('dark',event.newValue==='dark');
   labelTheme();
  });
  function syncLinks(){

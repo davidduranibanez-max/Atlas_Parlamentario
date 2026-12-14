@@ -35,7 +35,7 @@ function committeeList(items){
 
 let boards,committees;
 export async function loadBoards(json){
- const data=await Promise.allSettled(['directivas','comisiones'].map(file=>json('./data/'+file+'.json')));
+ const data=await Promise.allSettled(['directivas','comisiones'].map(file=>json(`data/${file}.json`)));
  [boards,committees]=data.map(result=>result.status==='fulfilled'?result.value:[]);
 }
 

@@ -1,0 +1,13 @@
+name: atlas-parlamentario-crosswalks
+title: Correspondencias Longitudinales (Crosswalks) del Atlas Parlamentario de Bolivia
+resources:
+  - name: reforma_senado_2009
+    path: reforma_senado_2009.csv
+    format: csv
+    mediatype: text/csv
+    schema: reforma_senado_2009.schema.json
+  - name: homologacion_siglas_historicas
+    path: homologacion_siglas_historicas.csv
+    format: csv
+    mediatype: text/csv
+    schema: homologacion_siglas_historicas.schema.json

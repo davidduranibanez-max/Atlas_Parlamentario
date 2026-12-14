@@ -1,0 +1,18 @@
+name: atlas-parlamentario-clasificadores
+title: Clasificadores Controlados del Atlas Parlamentario de Bolivia
+resources:
+  - name: departamentos_bolivia
+    path: departamentos_bolivia.csv
+    format: csv
+    mediatype: text/csv
+    schema: departamentos_bolivia.schema.json
+  - name: camaras_legislativas
+    path: camaras_legislativas.csv
+    format: csv
+    mediatype: text/csv
+    schema: camaras_legislativas.schema.json
+  - name: fuerzas_politicas
+    path: fuerzas_politicas.csv
+    format: csv
+    mediatype: text/csv
+    schema: fuerzas_politicas.schema.json

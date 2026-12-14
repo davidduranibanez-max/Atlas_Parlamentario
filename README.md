@@ -1,8 +1,18 @@
 # Atlas Parlamentario de Bolivia
 
-Atlas estático para explorar las bancadas y los parlamentarios de Bolivia entre 1982 y 2026. Incluye filtros por año, cámara, departamento, bancada y condición, fichas individuales y plantillas históricas de ambas cámaras.
+Atlas estático y paquete de conocimiento abierto para explorar las bancadas, legisladores, directivas, comisiones, leyes y cronologías del Poder Legislativo de Bolivia entre 1982 y 2026.
 
-La página está en **Página web** y está construida con Astro. **Investigación electoral** contiene las referencias, datos electorales y metodología. Los datos originales permanecen en la base documental local; el sitio utiliza sus copias exportadas.
+## Arquitectura y separación de responsabilidades
+
+El repositorio separa explícitamente el conocimiento curado, los datos fuente de investigación y la aplicación web consumidora:
+
+- **`knowledge/`** — Paquete de conocimiento estructurado bajo **Open Knowledge Format (OKF v0.3)** y **Open Data Knowledge Network (ODKN v0.4)** (`TLP:CLEAR`):
+  - **Plano 0 (contratos y distribuciones tabulares):** `datasets/`, `classifications/` y `crosswalks/` con `datapackage.yaml`, esquemas Frictionless Table Schema v2 (`*.schema.json`) y archivos CSV UTF-8 LF con hashes SHA-256 verificables.
+  - **Plano 1 (grafo semántico y reglas):** `index.md`, `log.md`, `variables/`, `rules/` (metodología electoral, asignación de escaños, exclusiones de CI, directivas/comisiones y cronología) y `computations/` (cómputos reproducibles en Python).
+  - **Plano 2 (sidecars operativos y gobernanza):** `.odkn/policy/`, `.odkn/access/` y `.odkn/drift/`.
+- **`Investigación electoral/`** — Base documental upstream, tablas originales, esquemas gráficos y scripts de consulta/verificación electoral.
+- **`Página web/`** — Aplicación estática construida con **Astro** que actúa como consumidora de datos públicos para presentar hemiciclos, filtros, fichas y cronologías.
+- **`scripts/validate_odkn.py`** — Validador determinístico en Python estándar (sin dependencias externas) ejecutado en CI sobre `knowledge/`.
 
 ## Desarrollo
 
@@ -20,15 +30,21 @@ npm run build
 npm start
 ```
 
-La salida está en `Página web/dist`. El servidor local abre http://localhost:4173. Las dependencias deben instalarse para el sistema donde se compile; los archivos estáticos compilados pueden servirse en Windows o Linux.
+Para validar el paquete de conocimiento ODKN desde la raíz del repositorio:
+
+```bash
+python3 scripts/validate_odkn.py knowledge
+```
+
+La salida web está en `Página web/dist`. El servidor local abre http://localhost:4173. Las dependencias deben instalarse para el sistema donde se compile; los archivos estáticos compilados pueden servirse en Windows o Linux.
 
 ## Publicación con GitHub Pages
 
 En el repositorio, abre **Settings → Pages → Build and deployment** y selecciona **GitHub Actions** como **Source**. Esto sustituye la compilación automática con Jekyll, que no puede interpretar los componentes de Astro. Este ajuste se realiza una vez en GitHub; el pull request por sí solo no cambia esa opción.
 
-El archivo `.github/workflows/github-pages.yml` instala las dependencias y compila Astro con Node 24 desde `Página web`. Comprueba los pull requests sin desplegarlos. Al integrar los cambios en `main`, publica únicamente la salida estática `dist` en:
+El archivo `.github/workflows/github-pages.yml` valida el paquete `knowledge/` con `python3 scripts/validate_odkn.py knowledge`, compila Astro con Node 24 desde `Página web` y ejecuta `npm test`. Comprueba los pull requests sin desplegarlos. Al integrar los cambios en `main`, publica únicamente la salida estática `dist` en:
 
-https://davidduranibanez-max.github.io/Atlas_Parlamentario/
+https://andres-chirinos.github.io/atlas-parlamentario/
 
 Para comprobar esa misma ruta localmente, desde `Página web`:
 
@@ -37,20 +53,18 @@ npm run build:pages
 npm run preview:pages
 ```
 
-Abre http://localhost:4174/Atlas_Parlamentario/. Los comandos habituales `npm run build` y `npm start` mantienen el uso local en la raíz. Ejecuta de nuevo `npm run build` antes de usar `npm start` si la última compilación fue para Pages.
+Abre http://localhost:4174/atlas-parlamentario/. Los comandos habituales `npm run build` y `npm start` mantienen el uso local en la raíz. Ejecuta de nuevo `npm run build` antes de usar `npm start` si la última compilación fue para Pages.
 
 El despliegue sigue la [guía oficial de Astro para GitHub Pages](https://docs.astro.build/en/guides/deploy/github/).
 
-## Datos y verificación
+## Datos, metodología y verificación
 
-Consulta [la documentación de la página](Página%20web/README.md), [la cobertura y las fuentes de cronología](CRONOLOGIA.md) y [las comprobaciones realizadas](Página%20web/VERIFICACION.md). El explorador incluye una línea de sucesos por categoría y otra de leyes promulgadas y censuras a ministros. Los filtros se ubican encima de la ficha. La sección de sugerencias prepara un correo desde el dispositivo del visitante.
+- [Índice del paquete de conocimiento ODKN](knowledge/index.md) y [registro de curación](knowledge/log.md).
+- [Metodología del Atlas](knowledge/rules/metodologia_atlas.md), [reglas de asignación de escaños](knowledge/rules/reglas_asignacion_escanos.md), [criterios de directivas y cámaras](knowledge/rules/criterios_directivas_camaras.md) y [metodología de cronología y leyes](knowledge/rules/metodologia_cronologia.md).
+- [Documentación de la página web](Página%20web/README.md) y [registro de verificaciones web](Página%20web/VERIFICACION.md).
 
-## Versión pública
+## Versión pública y privacidad (`TLP:CLEAR`)
 
-Esta copia omite los números de CI de las nóminas históricas. No incluye los PDF fuente descargados; conserva sus referencias y enlaces. Los originales completos y su historial se mantienen en el proyecto local.
+Esta copia pública omite los 329 números de CI de las nóminas históricas, retira 3 números de CI de títulos de proyectos de ley y excluye los 8 PDF fuente descargados (conservando sus referencias, enlaces oficiales y hashes). Consulta [Exclusiones de CI y política de privacidad](knowledge/rules/exclusiones_ci_privacidad.md).
 
-## Sincronización desde VS Code
-
-Esta carpeta es ahora el repositorio público de trabajo. Su rama `main` está conectada con `origin/main` de `davidduranibanez-max/Atlas_Parlamentario`. Puedes hacer commit y usar **Sincronizar cambios** o **Push** en VS Code desde esta misma carpeta, sin publicar otra rama ni abrir otra copia. No se modificaron las credenciales globales ni las cuentas de otros proyectos.
-
-Los archivos originales con CI y el historial local anterior se conservaron y verificaron en `.respaldo-local/antes-conexion-github-main`. Los PDF fuente mantienen también sus rutas locales. Estos respaldos y PDF están excluidos de Git. La copia pública anterior se archivó en `.respaldo-local/copia-publica-anterior`; no se utiliza para sincronizar. La exportación del atlas retira las CI antes de escribir los JSON públicos.
+Los respaldos privados originales permanecen fuera del control de versiones en `.respaldo-local/` (ignorado por Git). La exportación pública retira las CI antes de escribir los datos publicados.

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datasets/bancadas_por_gestion",
+  "resources": [
+    {
+      "id": "bancadas-gestion-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/bancadas_por_gestion.csv",
+      "contract_ref": "datasets/bancadas_por_gestion.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 131072
+    }
+  ]
+}

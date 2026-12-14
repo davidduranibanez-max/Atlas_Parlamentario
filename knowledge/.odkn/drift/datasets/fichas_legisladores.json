@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-13T20:12:40Z",
+  "concept_id": "datasets/fichas_legisladores",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 62942,
+        "observed_temporal": {
+          "end": "2026-09-16T01:23:38Z",
+          "start": "2026-09-16T01:23:38Z"
+        },
+        "profiled_at": "2026-12-13T20:12:40Z",
+        "row_count": 310
+      },
+      "target_ref": "datasets/fichas_legisladores_2025.csv",
+      "target_sha256": "bd5154693571dd06a5bb943178b0613e35b7dd19ed73f33987558b851ae35607"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

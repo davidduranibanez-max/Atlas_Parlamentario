@@ -1,0 +1,79 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "eleccion_origen",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 1980,
+        "maximum": 2025
+      }
+    },
+    {
+      "name": "departamento",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Chuquisaca",
+          "La Paz",
+          "Cochabamba",
+          "Oruro",
+          "Potosí",
+          "Tarija",
+          "Santa Cruz",
+          "Beni",
+          "Pando"
+        ]
+      }
+    },
+    {
+      "name": "diputados",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 5,
+        "maximum": 31
+      }
+    },
+    {
+      "name": "uninominales",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0,
+        "maximum": 20
+      }
+    },
+    {
+      "name": "plurinominales",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0,
+        "maximum": 31
+      }
+    },
+    {
+      "name": "especiales",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    {
+      "name": "senadores",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "enum": [
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

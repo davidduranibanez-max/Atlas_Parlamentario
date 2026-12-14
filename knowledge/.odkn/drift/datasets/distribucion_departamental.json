@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-13T20:12:40Z",
+  "concept_id": "datasets/distribucion_departamental",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 2479,
+        "profiled_at": "2026-12-13T20:12:40Z",
+        "row_count": 99
+      },
+      "target_ref": "datasets/distribucion_departamental.csv",
+      "target_sha256": "825181b2a412ce82554a0f69b47ab6608b3ffea6677668367b6c978e54478c65"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

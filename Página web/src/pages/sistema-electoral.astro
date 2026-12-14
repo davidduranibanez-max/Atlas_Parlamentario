@@ -6,12 +6,17 @@ import manifest from '../../public/data/manifest.json';
 import latest from '../../public/data/gestiones/bo-eleccion-2025.json';
 import {electoralMarkup} from '../lib/electoral.js';
 ---
-<AtlasLayout>
+<AtlasLayout
+ title="Sistema electoral | Atlas parlamentario de Bolivia (1982–2026)"
+ description="Normativa electoral, fórmulas de asignación de escaños y distribución departamental del Congreso y la Asamblea de Bolivia por elección (1980–2025)."
+>
  <Header />
- <main class="module-page atlas-context" id="contexto" data-base={import.meta.env.BASE_URL}>
-  <div class="section-top"><h2>Sistema electoral</h2><label class="electoral-year">Año <select id="electoral-year">{manifest.anios.slice().reverse().map(row=><option value={row.anio}>{row.anio}</option>)}</select></label></div>
-  <p id="electoral-status" role="status" hidden></p>
-  <div id="electoral-context" set:html={electoralMarkup(latest,manifest)} />
+ <main id="contenido" class="module-page atlas-context">
+  <div id="contexto">
+   <div class="section-top"><h1>Sistema electoral</h1><label class="electoral-year">Año <select id="electoral-year">{manifest.anios.slice().reverse().map(row=><option value={row.anio}>{row.anio}</option>)}</select></label></div>
+   <p id="electoral-status" role="status" hidden></p>
+   <div id="electoral-context" set:html={electoralMarkup(latest,manifest)} />
+  </div>
  </main>
  <Footer />
 </AtlasLayout>
@@ -23,7 +28,8 @@ import {electoralMarkup} from '../lib/electoral.js';
  const selector=document.querySelector<HTMLSelectElement>('#electoral-year')!;
  const context=document.querySelector<HTMLElement>('#electoral-context')!;
  const status=document.querySelector<HTMLElement>('#electoral-status')!;
- const base=document.querySelector<HTMLElement>('#contexto')!.dataset.base!;
+ const rawBase=document.documentElement.dataset.base||'/';
+ const base=rawBase.endsWith('/')?rawBase:`${rawBase}/`;
  let request=0;
  async function renderYear(){
   const url=new URL(location.href);

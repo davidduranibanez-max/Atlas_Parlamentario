@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-13T20:12:40Z",
+  "concept_id": "classifications/fuerzas_politicas",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 6218,
+        "profiled_at": "2026-12-13T20:12:40Z",
+        "row_count": 49
+      },
+      "target_ref": "classifications/fuerzas_politicas.csv",
+      "target_sha256": "a42aa1e8df1ec18b6ddf1ce9684bc1c7b59ff26d88a388075264dbb280c9b8b9"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

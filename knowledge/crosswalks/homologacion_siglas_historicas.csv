@@ -1,0 +1,12 @@
+source_code,target_code,valid_from,valid_to,cardinality,weight,rule_ref
+MAS,MAS-IPSP,2009-12-06,,1:1,1.0,/rules/metodologia_atlas.md
+CONDEPA,CONDEPA-MP,1997-06-01,2002-08-06,1:1,1.0,/rules/metodologia_atlas.md
+MIR,MIR-NM,1997-06-01,2002-08-06,1:1,1.0,/rules/metodologia_atlas.md
+MIR-NM,MIR-NM-FRI,2002-06-30,2006-01-20,1:1,1.0,/rules/metodologia_atlas.md
+UN,UN-CP,2009-12-06,2015-01-18,1:1,1.0,/rules/metodologia_atlas.md
+MNR,MNR-MRTKL,1993-06-06,2002-08-06,N:1,1.0,/rules/metodologia_atlas.md
+MRTKL,MNR-MRTKL,1993-06-06,2002-08-06,N:1,1.0,/rules/metodologia_atlas.md
+UCS,UCS-FSB,2002-06-30,2006-01-20,N:1,1.0,/rules/metodologia_atlas.md
+FSB,UCS-FSB,2002-06-30,2006-01-20,N:1,1.0,/rules/metodologia_atlas.md
+AP-1993,,1997-08-06,,1:0,,/rules/metodologia_atlas.md
+,AP-2025,2025-08-17,,0:1,,/rules/metodologia_atlas.md

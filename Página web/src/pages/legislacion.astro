@@ -1,0 +1,196 @@
+---
+import AtlasLayout from '../layouts/AtlasLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import laws from '../../public/data/leyes.json';
+import bills from '../../public/data/proyectos_ley.json';
+import boards from '../../public/data/directivas.json';
+import committees from '../../public/data/comisiones.json';
+
+const base=import.meta.env.BASE_URL.endsWith('/')?import.meta.env.BASE_URL:`${import.meta.env.BASE_URL}/`;
+const fmtNum=n=>new Intl.NumberFormat('es-BO').format(n);
+---
+<AtlasLayout
+ title="Catálogo legislativo | Atlas parlamentario de Bolivia (1982–2026)"
+ description="Explora 1.100 leyes promulgadas, 200 proyectos de ley, 114 directivas camarales y 335 registros de comisiones legislativas de Bolivia (1982–2026)."
+>
+ <Header />
+ <main id="contenido" class="module-page legislation-page">
+  <section class="page-intro">
+   <div class="section-top">
+    <div>
+     <p class="section-label">PRODUCCIÓN Y ESTRUCTURA PARLAMENTARIA</p>
+     <h1>Catálogo legislativo</h1>
+    </div>
+    <div class="page-actions">
+     <a class="modal-action-btn" href={`${base}calidad/`} data-atlas-route>Cobertura y calidad</a>
+     <a class="modal-action-btn" href={`${base}fuentes/`} data-atlas-route>Fuentes y datos</a>
+    </div>
+   </div>
+   <p class="page-lead">Consulta interactiva de leyes promulgadas, proyectos de ley, directivas camarales y comisiones legislativas documentadas con enlace directo a su fuente oficial.</p>
+  </section>
+
+  <section class="legislation-summary" aria-label="Resumen del catálogo legislativo">
+   <div class="kpi-strip">
+    <div class="kpi-card"><span class="kpi-label">Leyes promulgadas</span><strong>{fmtNum(laws.length)}</strong><small>1983–2026 · 100 por legislatura</small></div>
+    <div class="kpi-card"><span class="kpi-label">Proyectos de ley</span><strong>{fmtNum(bills.length)}</strong><small>Períodos 2020–2025 y 2025–2030</small></div>
+    <div class="kpi-card"><span class="kpi-label">Directivas camarales</span><strong>{fmtNum(boards.length)}</strong><small>Diputados y Senadores (1982–2026)</small></div>
+    <div class="kpi-card"><span class="kpi-label">Comisiones legislativas</span><strong>{fmtNum(committees.length)}</strong><small>Integraciones documentadas</small></div>
+   </div>
+  </section>
+
+  <div id="leg-error" class="state-box error-box" role="alert" hidden>
+   <p></p>
+   <button type="button" class="pill-button" id="leg-retry">Volver a intentar</button>
+  </div>
+
+  <section class="legislation-catalog" aria-label="Explorador por tipo de documento legislativo">
+   <div class="atlas-tablist catalog-tablist" role="tablist" aria-label="Categorías del catálogo legislativo">
+    <button type="button" role="tab" id="tab-leyes" data-view="leyes" aria-selected="true" tabindex="0">Leyes promulgadas ({fmtNum(laws.length)})</button>
+    <button type="button" role="tab" id="tab-proyectos" data-view="proyectos" aria-selected="false" tabindex="-1">Proyectos de ley ({fmtNum(bills.length)})</button>
+    <button type="button" role="tab" id="tab-directivas" data-view="directivas" aria-selected="false" tabindex="-1">Directivas camarales ({fmtNum(boards.length)})</button>
+    <button type="button" role="tab" id="tab-comisiones" data-view="comisiones" aria-selected="false" tabindex="-1">Comisiones legislativas ({fmtNum(committees.length)})</button>
+   </div>
+
+   <div id="panel-leyes" role="tabpanel" aria-labelledby="tab-leyes">
+    <div class="catalog-panel-inner">
+     <div class="catalog-controls">
+      <label for="leyes-search"><span>Buscar por número o título</span><input id="leyes-search" type="search" placeholder="Ej. 3058, hidrocarburos, cantón…"></label>
+      <label for="leyes-term"><span>Legislatura</span><select id="leyes-term"><option value="">Todas</option></select></label>
+      <label for="leyes-year"><span>Año</span><select id="leyes-year"><option value="">Todos</option></select></label>
+      <label for="leyes-source"><span>Fuente</span><select id="leyes-source"><option value="">Todas</option></select></label>
+      <button type="button" class="clear-filters" id="leyes-clear">Limpiar</button>
+     </div>
+     <div class="catalog-status-row">
+      <p id="leyes-count" class="modal-filter-count" role="status">Cargando leyes promulgadas…</p>
+      <nav class="pagination-controls" id="leyes-pagination" aria-label="Paginación de leyes promulgadas"></nav>
+     </div>
+     <div class="context-table-wrap catalog-table-wrap" tabindex="0" role="region" aria-label="Tabla de leyes promulgadas">
+      <table class="atlas-table modal-table">
+       <thead>
+        <tr>
+         <th scope="col">Ley N.º</th>
+         <th scope="col">Fecha</th>
+         <th scope="col">Legislatura</th>
+         <th scope="col">Título</th>
+         <th scope="col">Fuente oficial</th>
+        </tr>
+       </thead>
+       <tbody id="leyes-tbody"><tr><td colspan="5" class="modal-empty-cell">Cargando catálogo de leyes…</td></tr></tbody>
+      </table>
+     </div>
+     <nav class="pagination-controls pagination-bottom" id="leyes-pagination-bottom" aria-label="Paginación inferior de leyes promulgadas"></nav>
+    </div>
+   </div>
+
+   <div id="panel-proyectos" role="tabpanel" aria-labelledby="tab-proyectos" hidden>
+    <div class="catalog-panel-inner">
+     <div class="catalog-controls">
+      <label for="proyectos-search"><span>Buscar por número o título</span><input id="proyectos-search" type="search" placeholder="Ej. CD 038, salud, presupuesto…"></label>
+      <label for="proyectos-legislature"><span>Legislatura</span>
+       <select id="proyectos-legislature">
+        <option value="">Todas</option>
+        <option value="bo-eleccion-2025">2025–2030</option>
+        <option value="bo-eleccion-2020">2020–2025</option>
+       </select>
+      </label>
+      <label for="proyectos-period"><span>Gestión anual</span><select id="proyectos-period"><option value="">Todas</option></select></label>
+      <button type="button" class="clear-filters" id="proyectos-clear">Limpiar</button>
+     </div>
+     <div class="catalog-status-row">
+      <p id="proyectos-count" class="modal-filter-count" role="status">Selecciona esta pestaña para cargar los proyectos de ley.</p>
+      <nav class="pagination-controls" id="proyectos-pagination" aria-label="Paginación de proyectos de ley"></nav>
+     </div>
+     <div class="context-table-wrap catalog-table-wrap" tabindex="0" role="region" aria-label="Tabla de proyectos de ley">
+      <table class="atlas-table modal-table">
+       <thead>
+        <tr>
+         <th scope="col">Número</th>
+         <th scope="col">Legislatura</th>
+         <th scope="col">Gestión</th>
+         <th scope="col">Fecha</th>
+         <th scope="col">Título</th>
+         <th scope="col">Portal</th>
+        </tr>
+       </thead>
+       <tbody id="proyectos-tbody"><tr><td colspan="6" class="modal-empty-cell">Cargando proyectos de ley…</td></tr></tbody>
+      </table>
+     </div>
+     <nav class="pagination-controls pagination-bottom" id="proyectos-pagination-bottom" aria-label="Paginación inferior de proyectos de ley"></nav>
+    </div>
+   </div>
+
+   <div id="panel-directivas" role="tabpanel" aria-labelledby="tab-directivas" hidden>
+    <div class="catalog-panel-inner">
+     <div class="catalog-controls">
+      <label for="directivas-search"><span>Buscar en título o integrantes</span><input id="directivas-search" type="search" placeholder="Nombre, cargo, presidencia…"></label>
+      <label for="directivas-chamber"><span>Cámara</span>
+       <select id="directivas-chamber">
+        <option value="">Ambas cámaras</option>
+        <option value="Diputados">Diputados</option>
+        <option value="Senadores">Senadores</option>
+       </select>
+      </label>
+      <label for="directivas-term"><span>Legislatura</span><select id="directivas-term"><option value="">Todas</option></select></label>
+      <label class="checkbox-filter" for="directivas-with-roster">
+       <input id="directivas-with-roster" type="checkbox">
+       <span>Solo con nómina detallada de integrantes</span>
+      </label>
+      <button type="button" class="clear-filters" id="directivas-clear">Limpiar</button>
+     </div>
+     <div class="catalog-status-row">
+      <p id="directivas-count" class="modal-filter-count" role="status">Selecciona esta pestaña para cargar las directivas camarales.</p>
+     </div>
+     <div id="directivas-list" class="directives-grid"></div>
+    </div>
+   </div>
+
+   <div id="panel-comisiones" role="tabpanel" aria-labelledby="tab-comisiones" hidden>
+    <div class="catalog-panel-inner">
+     <div class="catalog-controls">
+      <label for="comisiones-search"><span>Buscar parlamentario, cargo o comité</span><input id="comisiones-search" type="search" placeholder="Nombre, presidencia, comité…"></label>
+      <label for="comisiones-chamber"><span>Cámara</span>
+       <select id="comisiones-chamber">
+        <option value="">Ambas cámaras</option>
+        <option value="Diputados">Diputados</option>
+        <option value="Senadores">Senadores</option>
+       </select>
+      </label>
+      <label for="comisiones-year"><span>Año / gestión</span><select id="comisiones-year"><option value="">Todos</option></select></label>
+      <label for="comisiones-name"><span>Comisión</span><select id="comisiones-name"><option value="">Todas</option></select></label>
+      <button type="button" class="clear-filters" id="comisiones-clear">Limpiar</button>
+     </div>
+     <div class="catalog-status-row">
+      <p id="comisiones-count" class="modal-filter-count" role="status">Selecciona esta pestaña para cargar las comisiones legislativas.</p>
+      <nav class="pagination-controls" id="comisiones-pagination" aria-label="Paginación de comisiones legislativas"></nav>
+     </div>
+     <div class="context-table-wrap catalog-table-wrap" tabindex="0" role="region" aria-label="Tabla de comisiones legislativas">
+      <table class="atlas-table modal-table">
+       <thead>
+        <tr>
+         <th scope="col">Parlamentario</th>
+         <th scope="col">Cargo</th>
+         <th scope="col">Comisión</th>
+         <th scope="col">Comité</th>
+         <th scope="col">Condición</th>
+         <th scope="col">Cámara / Gestión</th>
+         <th scope="col">Fuente</th>
+        </tr>
+       </thead>
+       <tbody id="comisiones-tbody"><tr><td colspan="7" class="modal-empty-cell">Cargando comisiones legislativas…</td></tr></tbody>
+      </table>
+     </div>
+     <nav class="pagination-controls pagination-bottom" id="comisiones-pagination-bottom" aria-label="Paginación inferior de comisiones legislativas"></nav>
+    </div>
+   </div>
+  </section>
+
+  <noscript>
+   <section class="no-script">
+    <p>Activa JavaScript para buscar, filtrar y paginar el catálogo interactivo de leyes, proyectos, directivas y comisiones.</p>
+   </section>
+  </noscript>
+ </main>
+ <Footer />
+ <script>import '../client/legislacion.js';</script>
+</AtlasLayout>

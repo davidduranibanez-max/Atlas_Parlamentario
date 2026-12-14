@@ -1,0 +1,681 @@
+---
+import AtlasLayout from '../layouts/AtlasLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import {loadOdknBundle} from '../lib/odkn.js';
+
+const base=import.meta.env.BASE_URL.endsWith('/')?import.meta.env.BASE_URL:`${import.meta.env.BASE_URL}/`;
+const bundle=loadOdknBundle();
+
+const fmtNum=n=>new Intl.NumberFormat('es-BO').format(n);
+const fmtBytes=bytes=>{
+ if(!Number.isFinite(bytes)||bytes<=0)return '0 B';
+ if(bytes<1024)return `${bytes} B`;
+ if(bytes<1024*1024)return `${(bytes/1024).toFixed(1).replace('.',',')} KB`;
+ return `${(bytes/(1024*1024)).toFixed(2).replace('.',',')} MB`;
+};
+const fmtConstraints=(c={})=>{
+ const parts=[];
+ if(c.required)parts.push('obligatorio');
+ if(c.unique)parts.push('único');
+ if(c.minimum!==undefined||c.maximum!==undefined){
+  parts.push(`rango ${c.minimum??'−∞'}..${c.maximum??'+∞'}`);
+ }
+ if(Array.isArray(c.enum)&&c.enum.length){
+  const preview=c.enum.slice(0,5).join(', ')+(c.enum.length>5?'…':'');
+  parts.push(`valores: ${preview}`);
+ }
+ if(c.pattern)parts.push(`patrón ${c.pattern}`);
+ return parts.length?parts.join(' · '):'Sin restricción adicional';
+};
+const ruleJumpFromRef=ref=>{
+ const m=String(ref||'').match(/^\/rules\/([a-z0-9._-]+)\.md$/);
+ if(!m)return null;
+ const slug=m[1];
+ const rule=bundle.rules.find(r=>r.slug===slug);
+ return {
+  slug,
+  title:rule?.title||slug,
+  anchor:`concept-rules-${slug}`,
+  href:`?seccion=reglas#concept-rules-${slug}`
+ };
+};
+
+const totalContracts=bundle.datasets.reduce((sum,d)=>sum+d.contracts.length,0);
+const totalClassifierCodes=bundle.classifications.reduce((sum,c)=>sum+(c.table?.rowCount||0),0);
+const totalCrosswalkRows=bundle.crosswalks.reduce((sum,c)=>sum+(c.table?.rowCount||0),0);
+const maturityLabels=[
+ ['discovery','Descubrimiento'],
+ ['contract','Contrato'],
+ ['lineage','Linaje'],
+ ['semantics','Semántica']
+];
+const tabDefs=[
+ ['datasets',`Datasets y contratos (${bundle.datasets.length})`],
+ ['clasificadores',`Clasificadores (${bundle.classifications.length})`],
+ ['equivalencias',`Equivalencias (${bundle.crosswalks.length})`],
+ ['variables',`Variables (${bundle.variables.length})`],
+ ['reglas',`Reglas y metodología (${bundle.rules.length})`],
+ ['computos',`Cómputos verificables (${bundle.computations.length})`],
+ ['bitacora',`Bitácora (${bundle.log.length})`]
+];
+---
+<AtlasLayout
+ title="Conocimiento ODKN | Atlas parlamentario de Bolivia (1982–2026)"
+ description="Explorador interactivo de solo lectura del paquete de conocimiento abierto OKF v0.3 / ODKN v0.4: 6 datasets y esquemas Plane 0, 3 clasificadores, 2 equivalencias XKOS, 6 variables, 5 reglas metodológicas, 2 cómputos verificables y bitácora."
+>
+ <Header />
+ <main id="contenido" class="module-page knowledge-page">
+  <section class="page-intro">
+   <div class="section-top">
+    <div>
+     <p class="section-label">PAQUETE DE CONOCIMIENTO ABIERTO · CONSUMO EN COMPILACIÓN</p>
+     <h1>Conocimiento y contratos ODKN</h1>
+    </div>
+    <div class="page-actions">
+     <a class="modal-action-btn" href={`${base}calidad/`} data-atlas-route>Cobertura y calidad</a>
+     <a class="modal-action-btn" href={`${base}fuentes/`} data-atlas-route>Fuentes y datos</a>
+    </div>
+   </div>
+   <p class="page-lead">{bundle.root.description} Esta vista consume directamente el directorio versionado <code>knowledge/</code> al compilar el sitio estático, separando la capa de conocimiento y documentación de la interfaz de presentación sin exponer descargas JSON crudas.</p>
+
+   <div class="odkn-badge-strip" aria-label="Metadatos normativos y telemetría ODKN">
+    <span class="modal-meta-chip odkn-chip-strong">OKF v{bundle.root.okfVersion}</span>
+    <span class="modal-meta-chip odkn-chip-strong">ODKN v{bundle.root.odknVersion}</span>
+    <span class="modal-meta-chip">{bundle.root.xOdkn.tlpCeiling}</span>
+    <span class="modal-meta-chip">{bundle.root.license}</span>
+    <span class="modal-meta-chip">{bundle.stats.accessTier} · {bundle.stats.allNoPersonalData?'Sin datos personales':'Con revisión de datos'}</span>
+    <span class={`status-badge ${bundle.stats.driftedCount===0&&bundle.stats.errorCount===0?'status-ok':'status-warn'}`}>
+     {bundle.stats.driftedCount} desvíos · {bundle.stats.profiledConcepts} conceptos perfilados
+    </span>
+   </div>
+  </section>
+
+  <section class="legislation-summary" aria-label="Resumen cuantitativo del paquete ODKN">
+   <div class="kpi-strip">
+    <div class="kpi-card"><span class="kpi-label">Datasets</span><strong>{bundle.stats.datasetsCount}</strong><small>{totalContracts} esquemas Plane 0 · {fmtNum(bundle.stats.totalRows)} filas</small></div>
+    <div class="kpi-card"><span class="kpi-label">Clasificadores</span><strong>{bundle.stats.classificationsCount}</strong><small>{totalClassifierCodes} códigos canónicos</small></div>
+    <div class="kpi-card"><span class="kpi-label">Equivalencias</span><strong>{bundle.stats.crosswalksCount}</strong><small>{totalCrosswalkRows} reglas XKOS</small></div>
+    <div class="kpi-card"><span class="kpi-label">Variables</span><strong>{bundle.stats.variablesCount}</strong><small>Semántica Contract-First</small></div>
+    <div class="kpi-card"><span class="kpi-label">Reglas metodológicas</span><strong>{bundle.stats.rulesCount}</strong><small>Citas y marco legal</small></div>
+    <div class="kpi-card"><span class="kpi-label">Cómputos verificables</span><strong>{bundle.stats.computationsCount}</strong><small>Auditoría reproducible Python</small></div>
+   </div>
+  </section>
+
+  <section class="legislation-catalog odkn-explorer" aria-label="Explorador por capa del paquete ODKN">
+   <div class="atlas-tablist catalog-tablist odkn-tablist" role="tablist" data-odkn-tablist aria-label="Secciones del paquete de conocimiento ODKN">
+    {tabDefs.map(([id,label],idx)=>(
+     <button
+      type="button"
+      role="tab"
+      id={`tab-${id}`}
+      data-odkn-tab={id}
+      aria-selected={idx===0?'true':'false'}
+      tabindex={idx===0?'0':'-1'}
+     >{label}</button>
+    ))}
+   </div>
+
+   <!-- 1. DATASETS Y CONTRATOS -->
+   <div id="panel-datasets" role="tabpanel" aria-labelledby="tab-datasets">
+    <div class="catalog-panel-inner">
+     <div class="odkn-panel-head">
+      <div>
+       <h2>Datasets y contratos Plane 0</h2>
+       <p class="modal-muted">Cada ficha combina metadatos OKF v0.3, perfilado de integridad Plane 2 (<code>.odkn/drift/</code>, <code>policy</code> y <code>access</code>) y el contrato físico completo leído en compilación desde <code>*.schema.json</code>.</p>
+      </div>
+     </div>
+     <div class="catalog-controls">
+      <label for="odkn-datasets-search"><span>Filtrar datasets o columnas</span>
+       <input id="odkn-datasets-search" type="search" placeholder="Ej. bancadas, leyes, fichas, senadores, departamento…">
+      </label>
+      <p id="odkn-datasets-count" class="modal-filter-count" role="status">Mostrando {bundle.datasets.length} de {bundle.datasets.length} datasets</p>
+     </div>
+
+     <div class="odkn-cards-stack">
+      {bundle.datasets.map(ds=>{
+       const searchBlob=[
+        ds.id,ds.title,ds.description,...ds.tags,
+        ...ds.contracts.flatMap(c=>[c.filename,...c.fields.map(f=>f.name)]),
+        ...ds.distributions.map(d=>d.filename)
+       ].join(' ').toLowerCase();
+       const connectors=[...new Set((ds.access?.resources||[]).map(r=>r.connector_id).filter(Boolean))];
+       return (
+        <article id={ds.anchorId} class="editorial-card odkn-card" data-odkn-dataset-card data-search={searchBlob}>
+         <div class="odkn-card-top">
+          <div class="odkn-card-heading">
+           <span class="odkn-concept-id"><code>{ds.id}</code></span>
+           <h3>{ds.title}</h3>
+          </div>
+          <div class="odkn-card-badges">
+           <span class={`status-badge ${ds.drift?.status==='ok'?'status-ok':'status-warn'}`}>
+            Drift: {ds.drift?.status||'sin perfil'}
+           </span>
+           <span class="modal-meta-chip">{fmtNum(ds.totalRows)} filas · {fmtBytes(ds.totalBytes)}</span>
+           {ds.policy&&<span class="modal-meta-chip">{ds.policy.access_tier_hint} · {ds.policy.client_guardrails?.has_personal_data?'Datos personales':'Sin datos personales'}</span>}
+          </div>
+         </div>
+
+         <p class="odkn-card-desc">{ds.description}</p>
+
+         <dl class="person-facts odkn-meta-grid">
+          <div>
+           <dt>Cobertura temporal</dt>
+           <dd>{ds.coverage?`${ds.coverage.start} → ${ds.coverage.end} (${ds.coverage.accrual_periodicity||'N/D'})`:'No especificada'}</dd>
+          </div>
+          <div>
+           <dt>Cobertura espacial</dt>
+           <dd>
+            {ds.spatial?.ref?(
+             <a href={ds.spatial.ref} target="_blank" rel="noopener noreferrer">{ds.spatial.label} ↗</a>
+            ):'Bolivia'}
+           </dd>
+          </div>
+          <div>
+           <dt>Distribuciones perfiladas</dt>
+           <dd>
+            {ds.distributions.map((dist,i)=>(
+             <span>{i>0?' · ':''}<code>{dist.filename}</code> ({fmtNum(dist.rowCount??0)})</span>
+            ))}
+           </dd>
+          </div>
+          <div>
+           <dt>Política y acceso Plane 2</dt>
+           <dd>
+            <code>authoritative: {String(ds.policy?.authoritative??false)}</code>
+            {connectors.length>0&&<span> · {connectors.join(', ')}</span>}
+           </dd>
+          </div>
+         </dl>
+
+         <div class="odkn-maturity-row" aria-label="Vector de madurez ODKN">
+          <span class="odkn-maturity-label">Madurez ODKN:</span>
+          {maturityLabels.map(([key,label])=>{
+           const active=Boolean(ds.maturity[key]);
+           return (
+            <span class={`odkn-maturity-pill ${active?'is-active':'is-inactive'}`}>
+             <span aria-hidden="true">{active?'✓':'—'}</span> {label}
+            </span>
+           );
+          })}
+         </div>
+
+         <div class="odkn-prose" set:html={ds.bodyHtml} />
+
+         {ds.sources.length>0&&(
+          <div class="odkn-sources-bar">
+           <span class="odkn-sources-label">Fuentes citadas:</span>
+           <ul>
+            {ds.sources.map(src=>(
+             <li>
+              {src.isExternal?(
+               <a href={src.href} target="_blank" rel="noopener noreferrer">{src.title} ↗</a>
+              ):src.internalJump?(
+               <a href={src.internalJump.href} data-odkn-jump={src.internalJump.tab} data-odkn-target={src.internalJump.target}>{src.title}</a>
+              ):(
+               <span>{src.title} (<code>{src.resource}</code>)</span>
+              )}
+             </li>
+            ))}
+           </ul>
+          </div>
+         )}
+
+         <div class="odkn-contracts-group">
+          {ds.contracts.map(contract=>(
+           <details class="quality-disclosure odkn-schema-disclosure">
+            <summary>Esquema Plane 0 · {contract.filename} ({contract.fields.length} columnas · {contract.standard})</summary>
+            <div class="odkn-schema-body">
+             <p class="modal-muted">Contrato de solo lectura: <code>{contract.path}</code> · SHA-256: <code class="hash-code">{contract.sha256.slice(0,16)}…</code></p>
+             <div class="context-table-wrap odkn-table-wrap" tabindex="0" role="region" aria-label={`Esquema Plane 0 de ${contract.filename}`}>
+              <table class="atlas-table modal-table">
+               <thead>
+                <tr>
+                 <th scope="col">Columna</th>
+                 <th scope="col">Tipo</th>
+                 <th scope="col">Restricciones</th>
+                 <th scope="col">Descripción</th>
+                </tr>
+               </thead>
+               <tbody>
+                {contract.fields.map(field=>(
+                 <tr>
+                  <th scope="row"><code>{field.name}</code></th>
+                  <td><span class="modal-meta-chip">{field.type}{field.format?` (${field.format})`:''}</span></td>
+                  <td>{fmtConstraints(field.constraints)}</td>
+                  <td>{field.description||'Definido por contrato tabular Plane 0.'}</td>
+                 </tr>
+                ))}
+               </tbody>
+              </table>
+             </div>
+            </div>
+           </details>
+          ))}
+         </div>
+        </article>
+       );
+      })}
+     </div>
+    </div>
+   </div>
+
+   <!-- 2. CLASIFICADORES -->
+   <div id="panel-clasificadores" role="tabpanel" aria-labelledby="tab-clasificadores" hidden="until-found">
+    <div class="catalog-panel-inner">
+     <div class="odkn-panel-head">
+      <div>
+       <h2>Clasificadores canónicos</h2>
+       <p class="modal-muted">Tablas controladas de departamentos (DPA INE), cámaras y modalidades legislativas, y las 49 fuerzas políticas con ventanas de vigencia explícitas.</p>
+      </div>
+     </div>
+     <div class="privacy-notice odkn-callout">
+      <strong>Desambiguación obligatoria de homónimos (`AP-1993` vs. `AP-2025`)</strong>
+      <p>En las nóminas electorales originales la sigla <code>AP</code> designa a dos organizaciones completamente distintas: <strong>AP-1993</strong> (<em>Acuerdo Patriótico</em>, vigencia <code>1993-06-06</code> a <code>1997-08-06</code>) y <strong>AP-2025</strong> (<em>Alianza Popular</em>, vigente desde <code>2025-08-17</code>). El clasificador las mantiene con códigos y ventanas temporales disjuntas.</p>
+     </div>
+     <div class="catalog-controls">
+      <label for="odkn-cls-search"><span>Buscar código, etiqueta o nota</span>
+       <input id="odkn-cls-search" type="search" placeholder="Ej. AP-1993, AP-2025, Chuquisaca, SENADORES_36, MAS-IPSP…">
+      </label>
+      <label for="odkn-cls-select"><span>Clasificador</span>
+       <select id="odkn-cls-select">
+        <option value="">Todos ({bundle.classifications.length})</option>
+        {bundle.classifications.map(cls=><option value={cls.slug}>{cls.title}</option>)}
+       </select>
+      </label>
+      <p id="odkn-cls-count" class="modal-filter-count" role="status">Mostrando {totalClassifierCodes} de {totalClassifierCodes} códigos canónicos</p>
+     </div>
+
+     <div class="odkn-cards-stack">
+      {bundle.classifications.map(cls=>(
+       <article id={cls.anchorId} class="editorial-card odkn-card" data-odkn-cls-card data-cls-slug={cls.slug}>
+        <div class="odkn-card-top">
+         <div class="odkn-card-heading">
+          <span class="odkn-concept-id"><code>{cls.id}</code></span>
+          <h3>{cls.title}</h3>
+         </div>
+         <div class="odkn-card-badges">
+          <span class="status-badge status-ok">Drift: {cls.drift?.status||'ok'}</span>
+          <span class="modal-meta-chip" data-cls-match-count>{cls.table?.rowCount||0} de {cls.table?.rowCount||0} códigos</span>
+         </div>
+        </div>
+        <p class="odkn-card-desc">{cls.description}</p>
+        <div class="odkn-prose" set:html={cls.bodyHtml} />
+        {cls.table&&(
+         <div class="context-table-wrap quality-table-wrap" tabindex="0" role="region" aria-label={`Tabla del clasificador ${cls.title}`}>
+          <table class="atlas-table modal-table">
+           <thead>
+            <tr>
+             <th scope="col">Código</th>
+             <th scope="col">Etiqueta</th>
+             <th scope="col">Familia / Padre</th>
+             <th scope="col">Vigencia</th>
+             <th scope="col">Notas y alcance</th>
+            </tr>
+           </thead>
+           <tbody>
+            {cls.table.rows.map(row=>{
+             const isAp=row.code==='AP-1993'||row.code==='AP-2025';
+             const rowSearch=[row.code,row.label,row.parent_code,row.valid_from,row.valid_to,row.notes].join(' ').toLowerCase();
+             return (
+              <tr data-row-search={rowSearch} class={isAp?'odkn-row-highlight':undefined}>
+               <th scope="row">
+                <code>{row.code}</code>
+                {isAp&&<span class="status-badge status-warn odkn-inline-badge">Homónimo separado</span>}
+               </th>
+               <td><strong>{row.label}</strong></td>
+               <td><code>{row.parent_code||'—'}</code></td>
+               <td class="odkn-nowrap">{row.valid_from||'—'} → {row.valid_to||'vigente'}</td>
+               <td>{row.notes||'—'}</td>
+              </tr>
+             );
+            })}
+           </tbody>
+          </table>
+         </div>
+        )}
+       </article>
+      ))}
+     </div>
+    </div>
+   </div>
+
+   <!-- 3. EQUIVALENCIAS (CROSSWALKS) -->
+   <div id="panel-equivalencias" role="tabpanel" aria-labelledby="tab-equivalencias" hidden="until-found">
+    <div class="catalog-panel-inner">
+     <div class="odkn-panel-head">
+      <div>
+       <h2>Equivalencias longitudinales (Crosswalks XKOS)</h2>
+       <p class="modal-muted">Correspondencias verificadas con cardinalidad XKOS, pesos aditivos y trazabilidad directa a reglas metodológicas (<code>rule_ref</code>) para análisis longitudinales en modo estricto.</p>
+      </div>
+     </div>
+     <div class="catalog-controls">
+      <label for="odkn-cw-search"><span>Buscar código origen, destino o regla</span>
+       <input id="odkn-cw-search" type="search" placeholder="Ej. SENADORES_27, AP-1993, MAS, MNR-MRTKL…">
+      </label>
+      <label for="odkn-cw-cardinality"><span>Cardinalidad XKOS</span>
+       <select id="odkn-cw-cardinality">
+        <option value="">Todas</option>
+        <option value="1:1">1:1 (continuidad directa)</option>
+        <option value="N:1">N:1 (convergencia en coalición)</option>
+        <option value="1:0">1:0 (retiro sin sucesor)</option>
+        <option value="0:1">0:1 (alta / nueva entidad)</option>
+       </select>
+      </label>
+      <p id="odkn-cw-count" class="modal-filter-count" role="status">Mostrando {totalCrosswalkRows} de {totalCrosswalkRows} correspondencias XKOS</p>
+     </div>
+
+     <div class="odkn-cards-stack">
+      {bundle.crosswalks.map(cw=>(
+       <article id={cw.anchorId} class="editorial-card odkn-card" data-odkn-cw-card>
+        <div class="odkn-card-top">
+         <div class="odkn-card-heading">
+          <span class="odkn-concept-id"><code>{cw.id}</code></span>
+          <h3>{cw.title}</h3>
+         </div>
+         <div class="odkn-card-badges">
+          <span class="status-badge status-ok">Drift: {cw.drift?.status||'ok'}</span>
+          <span class="modal-meta-chip">{cw.table?.rowCount||0} correspondencias</span>
+         </div>
+        </div>
+        <p class="odkn-card-desc">{cw.description}</p>
+        {cw.lineage.length>0&&(
+         <div class="odkn-lineage-strip">
+          <span class="odkn-sources-label">Linaje (<code>prov:used</code>):</span>
+          {cw.lineage.map(item=>(
+           item.jump?(
+            <a href={item.jump.href} data-odkn-jump={item.jump.tab} data-odkn-target={item.jump.target}>{item.title}</a>
+           ):(
+            <code>{item.path}</code>
+           )
+          ))}
+         </div>
+        )}
+        <div class="odkn-prose" set:html={cw.bodyHtml} />
+        {cw.table&&(
+         <div class="context-table-wrap odkn-table-wrap" tabindex="0" role="region" aria-label={`Tabla de equivalencias ${cw.title}`}>
+          <table class="atlas-table modal-table">
+           <thead>
+            <tr>
+             <th scope="col">Origen</th>
+             <th scope="col">Destino</th>
+             <th scope="col">Vigencia</th>
+             <th scope="col">Cardinalidad</th>
+             <th scope="col" class="num-cell">Peso</th>
+             <th scope="col">Regla vinculada</th>
+            </tr>
+           </thead>
+           <tbody>
+            {cw.table.rows.map(row=>{
+             const ruleJump=ruleJumpFromRef(row.rule_ref);
+             const isSpecial=row.cardinality==='1:0'||row.cardinality==='0:1';
+             const rowSearch=[row.source_code,row.target_code,row.valid_from,row.valid_to,row.cardinality,row.weight,row.rule_ref].join(' ').toLowerCase();
+             return (
+              <tr data-row-search={rowSearch} data-cardinality={row.cardinality} class={isSpecial?'odkn-row-highlight':undefined}>
+               <th scope="row">{row.source_code?<code>{row.source_code}</code>:<span class="cell-subtle">— (alta)</span>}</th>
+               <td>{row.target_code?<code>{row.target_code}</code>:<span class="cell-subtle">— (retiro)</span>}</td>
+               <td class="odkn-nowrap">{row.valid_from||'—'} → {row.valid_to||'vigente'}</td>
+               <td><span class={`status-badge ${isSpecial?'status-warn':'status-ok'}`}>{row.cardinality}</span></td>
+               <td class="num-cell">{row.weight||'—'}</td>
+               <td>
+                {ruleJump?(
+                 <a href={ruleJump.href} data-odkn-jump="reglas" data-odkn-target={ruleJump.anchor}>{ruleJump.title}</a>
+                ):(
+                 <code>{row.rule_ref||'—'}</code>
+                )}
+               </td>
+              </tr>
+             );
+            })}
+           </tbody>
+          </table>
+         </div>
+        )}
+       </article>
+      ))}
+     </div>
+    </div>
+   </div>
+
+   <!-- 4. VARIABLES -->
+   <div id="panel-variables" role="tabpanel" aria-labelledby="tab-variables" hidden="until-found">
+    <div class="catalog-panel-inner">
+     <div class="odkn-panel-head">
+      <div>
+       <h2>Diccionario semántico de variables</h2>
+       <p class="modal-muted">Definiciones DRY (Contract-First) que vinculan conceptos semánticos directamente a los campos de <code>datasets/datapackage.yaml</code> y a sus clasificadores normativos (<code>dct:conformsTo</code>).</p>
+      </div>
+     </div>
+     <div class="catalog-controls">
+      <label for="odkn-var-search"><span>Buscar variable, campo o clasificador</span>
+       <input id="odkn-var-search" type="search" placeholder="Ej. camara, bancada, condicion, escanos, departamento…">
+      </label>
+      <p id="odkn-var-count" class="modal-filter-count" role="status">Mostrando {bundle.variables.length} de {bundle.variables.length} variables</p>
+     </div>
+
+     <div class="context-table-wrap odkn-table-wrap" tabindex="0" role="region" aria-label="Diccionario semántico de variables ODKN">
+      <table class="atlas-table modal-table" id="odkn-variables-table">
+       <thead>
+        <tr>
+         <th scope="col">Variable</th>
+         <th scope="col">Recurso / Campo (`datapackage.yaml`)</th>
+         <th scope="col">Clasificador (`dct:conformsTo`)</th>
+         <th scope="col">Descripción semántica</th>
+        </tr>
+       </thead>
+       <tbody>
+        {bundle.variables.map(v=>{
+         const rowSearch=[v.id,v.slug,v.title,v.description,v.resource,v.conformsTo?.path||''].join(' ').toLowerCase();
+         return (
+          <tr id={v.anchorId} data-row-search={rowSearch}>
+           <th scope="row">
+            <strong>{v.title}</strong>
+            <br><small class="cell-subtle"><code>{v.id}</code></small>
+           </th>
+           <td>
+            <code>{v.binding?.resourceName||'datapackage'}</code>
+            {v.binding?.fieldName&&<> · <code>{v.binding.fieldName}</code></>}
+           </td>
+           <td>
+            {v.conformsTo?.jump?(
+             <a href={v.conformsTo.jump.href} data-odkn-jump={v.conformsTo.jump.tab} data-odkn-target={v.conformsTo.jump.target}>
+              <code>{v.conformsTo.path}</code>
+             </a>
+            ):(
+             <code>{v.conformsTo?.path||'—'}</code>
+            )}
+           </td>
+           <td>{v.description}</td>
+          </tr>
+         );
+        })}
+       </tbody>
+      </table>
+     </div>
+
+     <div class="odkn-cards-grid">
+      {bundle.variables.map(v=>{
+       const searchBlob=[v.id,v.slug,v.title,v.description,v.resource].join(' ').toLowerCase();
+       return (
+        <article class="editorial-card odkn-card odkn-var-detail" data-odkn-var-card data-search={searchBlob}>
+         <span class="odkn-concept-id"><code>{v.id}</code></span>
+         <h3>{v.title}</h3>
+         <div class="odkn-prose" set:html={v.bodyHtml} />
+        </article>
+       );
+      })}
+     </div>
+    </div>
+   </div>
+
+   <!-- 5. REGLAS Y METODOLOGÍA -->
+   <div id="panel-reglas" role="tabpanel" aria-labelledby="tab-reglas" hidden="until-found">
+    <div class="catalog-panel-inner">
+     <div class="odkn-panel-head">
+      <div>
+       <h2>Reglas metodológicas y marco normativo</h2>
+       <p class="modal-muted">Documentación normativa íntegra de los 11 regímenes electorales, matriz territorial, política de privacidad <code>TLP:CLEAR</code>, criterios de directivas y cortes de legislatura.</p>
+      </div>
+     </div>
+     <div class="catalog-controls">
+      <label for="odkn-rules-search"><span>Buscar en reglas y metodología</span>
+       <input id="odkn-rules-search" type="search" placeholder="Ej. Ley 1614, CI, snapshot_efectivo, directivas, censuras…">
+      </label>
+      <p id="odkn-rules-count" class="modal-filter-count" role="status">Mostrando {bundle.rules.length} de {bundle.rules.length} reglas metodológicas</p>
+     </div>
+
+     <div class="odkn-cards-stack">
+      {bundle.rules.map(rule=>{
+       const searchBlob=[rule.id,rule.title,rule.description,...rule.tags,rule.bodyMarkdown].join(' ').toLowerCase();
+       return (
+        <article id={rule.anchorId} class="editorial-card odkn-card odkn-rule-card" data-odkn-rule-card data-search={searchBlob}>
+         <div class="odkn-card-top">
+          <div class="odkn-card-heading">
+           <span class="odkn-concept-id"><code>{rule.id}</code></span>
+           <h3>{rule.title}</h3>
+          </div>
+          <div class="odkn-card-badges">
+           <span class="modal-meta-chip">{rule.sources.length} fuentes</span>
+           {rule.tags.slice(0,3).map(tag=><span class="modal-meta-chip">{tag}</span>)}
+          </div>
+         </div>
+         <p class="odkn-card-desc">{rule.description}</p>
+         <div class="odkn-prose" set:html={rule.bodyHtml} />
+         {rule.footnotes.length>0&&(
+          <details class="quality-disclosure odkn-citations-disclosure">
+           <summary>Citas y referencias oficiales ({rule.footnotes.length})</summary>
+           <ol class="odkn-footnotes-list">
+            {rule.footnotes.map(fn=>(
+             <li>
+              <code>[{fn.id}]</code> <span set:html={fn.html} />
+              {fn.sourceUrl&&<> — <a href={fn.sourceUrl} target="_blank" rel="noopener noreferrer">Fuente oficial ↗</a></>}
+             </li>
+            ))}
+           </ol>
+          </details>
+         )}
+        </article>
+       );
+      })}
+     </div>
+    </div>
+   </div>
+
+   <!-- 6. CÓMPUTOS VERIFICABLES -->
+   <div id="panel-computos" role="tabpanel" aria-labelledby="tab-computos" hidden="until-found">
+    <div class="catalog-panel-inner">
+     <div class="odkn-panel-head">
+      <div>
+       <h2>Cómputos verificables (Attested Computation)</h2>
+       <p class="modal-muted">Procedimientos determinísticos en Python incluidos en <code>knowledge/computations/</code> para reproducir las invariantes de escaños, titulares, fichas 2025–2030 y saneamiento <code>TLP:CLEAR</code>.</p>
+      </div>
+     </div>
+
+     <div class="odkn-cards-stack">
+      {bundle.computations.map(comp=>(
+       <article id={comp.anchorId} class="editorial-card odkn-card">
+        <div class="odkn-card-top">
+         <div class="odkn-card-heading">
+          <span class="odkn-concept-id"><code>{comp.id}</code></span>
+          <h3>{comp.title}</h3>
+         </div>
+         <div class="odkn-card-badges">
+          <span class="status-badge status-ok">Runtime: {comp.runtime}</span>
+          <span class="modal-meta-chip">{comp.parameters.length} parámetro{comp.parameters.length===1?'':'s'}</span>
+         </div>
+        </div>
+        <p class="odkn-card-desc">{comp.description}</p>
+        <div class="odkn-prose" set:html={comp.bodyHtml} />
+
+        {comp.parameters.length>0&&(
+         <div class="context-table-wrap odkn-table-wrap" tabindex="0" role="region" aria-label={`Parámetros de ${comp.title}`}>
+          <table class="atlas-table modal-table">
+           <thead>
+            <tr>
+             <th scope="col">Parámetro</th>
+             <th scope="col">Tipo</th>
+             <th scope="col">Descripción</th>
+            </tr>
+           </thead>
+           <tbody>
+            {comp.parameters.map(param=>(
+             <tr>
+              <th scope="row"><code>{param.name}</code></th>
+              <td><span class="modal-meta-chip">{param.type}</span></td>
+              <td>{param.description}</td>
+             </tr>
+            ))}
+           </tbody>
+          </table>
+         </div>
+        )}
+
+        {comp.codeBlock&&(
+         <div class="odkn-code-wrapper">
+          <div class="odkn-code-header">
+           <span>Código verificable ({comp.codeBlock.language})</span>
+           <code>{comp.id}.md</code>
+          </div>
+          <pre class="odkn-code-block" tabindex="0"><code>{comp.codeBlock.code}</code></pre>
+         </div>
+        )}
+
+        {comp.sources.length>0&&(
+         <div class="odkn-sources-bar">
+          <span class="odkn-sources-label">Activos verificados:</span>
+          <ul>
+           {comp.sources.map(src=>(
+            <li>
+             {src.internalJump?(
+              <a href={src.internalJump.href} data-odkn-jump={src.internalJump.tab} data-odkn-target={src.internalJump.target}>{src.title}</a>
+             ):(
+              <span>{src.title} (<code>{src.resource}</code>)</span>
+             )}
+            </li>
+           ))}
+          </ul>
+         </div>
+        )}
+       </article>
+      ))}
+     </div>
+    </div>
+   </div>
+
+   <!-- 7. BITÁCORA (log.md) -->
+   <div id="panel-bitacora" role="tabpanel" aria-labelledby="tab-bitacora" hidden="until-found">
+    <div class="catalog-panel-inner">
+     <div class="odkn-panel-head">
+      <div>
+       <h2>Bitácora de curación y verificación (<code>log.md</code>)</h2>
+       <p class="modal-muted">Historial cronológico inverso de compilación, auditoría, saneamiento público y empaquetado ODKN del Atlas Parlamentario de Bolivia.</p>
+      </div>
+     </div>
+     <ol class="odkn-log-timeline">
+      {bundle.log.map(entry=>(
+       <li class="editorial-card odkn-log-entry">
+        <div class="odkn-log-date">
+         <time datetime={entry.date}>{entry.date}</time>
+         <span class="modal-meta-chip">{entry.items.length} registro{entry.items.length===1?'':'s'}</span>
+        </div>
+        <ul class="odkn-log-items">
+         {entry.items.map(item=>(
+          <li set:html={item.html} />
+         ))}
+        </ul>
+       </li>
+      ))}
+     </ol>
+    </div>
+   </div>
+  </section>
+
+  <noscript>
+   <section class="no-script">
+    <p>Activa JavaScript para alternar entre las 7 secciones del paquete de conocimiento ODKN y usar los filtros interactivos.</p>
+   </section>
+  </noscript>
+ </main>
+ <Footer />
+ <script>import '../client/conocimiento.js';</script>
+</AtlasLayout>

@@ -1,5 +1,5 @@
-# Los archivos de texto se versionan de forma uniforme entre Windows y WSL.
-* text=auto
+# Los archivos de texto se versionan con LF uniforme entre Windows, Linux y CI para mantener hashes determinísticos.
+* text=auto eol=lf
 *.cmd text eol=crlf
 *.sh text eol=lf
 *.mjs text eol=lf
@@ -7,6 +7,8 @@
 *.astro text eol=lf
 *.css text eol=lf
 *.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
 *.csv text eol=lf
 *.py text eol=lf
 *.md text eol=lf

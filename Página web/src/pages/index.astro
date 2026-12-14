@@ -5,12 +5,15 @@ import Timeline from '../components/Timeline.astro';
 import Explorer from '../components/Explorer.astro';
 import Footer from '../components/Footer.astro';
 ---
-<AtlasLayout>
- <a class="skip-link" href="#explorar">Ir al explorador</a>
+<AtlasLayout
+ title="Asamblea | Atlas parlamentario de Bolivia (1982–2026)"
+ description="Explora la composición de la Cámara de Diputados y el Senado de Bolivia por año y legislatura (1982–2026), sus bancadas, cronologías y fichas parlamentarias."
+>
  <Header />
- <main>
+ <main id="contenido">
+  <h1 class="sr-only">Atlas parlamentario de Bolivia · Asamblea (1982–2026)</h1>
   <section class="workspace atlas-workspace" id="explorar" aria-label="Explorador parlamentario"><Timeline /><Explorer /></section>
-  <noscript><section class="no-script"><p>Los hemiciclos muestran la nómina de origen. Activa JavaScript para usar los filtros y abrir las fichas, o consulta los <a href="./data/manifest.json">datos del atlas</a>.</p></section></noscript>
+  <noscript><section class="no-script"><p>Los hemiciclos muestran la nómina de origen. Activa JavaScript para usar los filtros y abrir las fichas interactivas, o navega directamente a <a href={`${import.meta.env.BASE_URL}legislacion/`}>Catálogo legislativo</a>, <a href={`${import.meta.env.BASE_URL}calidad/`}>Cobertura y calidad</a>, <a href={`${import.meta.env.BASE_URL}conocimiento/`}>Conocimiento ODKN</a>, <a href={`${import.meta.env.BASE_URL}eventos/`}>Eventos</a>, <a href={`${import.meta.env.BASE_URL}sistema-electoral/`}>Sistema electoral</a> y <a href={`${import.meta.env.BASE_URL}fuentes/`}>Fuentes y datos</a>.</p></section></noscript>
  </main>
  <Footer />
  <script>import '../client/atlas.js';</script>

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "eleccion_origen",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 1980,
+        "maximum": 2025
+      }
+    },
+    {
+      "name": "periodo_ejercicio",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "institucion",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Congreso Nacional",
+          "Asamblea Legislativa Plurinacional"
+        ]
+      }
+    },
+    {
+      "name": "organizacion_electoral",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "diputados",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0,
+        "maximum": 130
+      }
+    },
+    {
+      "name": "senadores",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0,
+        "maximum": 36
+      }
+    },
+    {
+      "name": "tipo_composicion",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "asignacion_electoral_de_origen"
+        ]
+      }
+    },
+    {
+      "name": "fuente_url",
+      "type": "string",
+      "format": "uri",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const owner='davidduranibanez-max',name='Atlas_Parlamentario';
+const owner='andres-chirinos',name='atlas-parlamentario';
 const remote=`https://github.com/${owner}/${name}.git`;
 const git=process.platform==='win32'?'C:/Program Files/Git/cmd/git.exe':'git';
 const env={...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'never',GIT_OPTIONAL_LOCKS:'0'};

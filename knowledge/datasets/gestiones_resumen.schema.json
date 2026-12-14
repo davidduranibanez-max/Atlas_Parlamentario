@@ -1,0 +1,119 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "gestion_id",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "pattern": "^bo-eleccion-[0-9]{4}$"
+      }
+    },
+    {
+      "name": "eleccion_origen",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 1980,
+        "maximum": 2025
+      }
+    },
+    {
+      "name": "periodo_ejercicio",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "anio_inicio_ejercicio",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 1982,
+        "maximum": 2025
+      }
+    },
+    {
+      "name": "anio_fin_ejercicio",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 1985,
+        "maximum": 2030
+      }
+    },
+    {
+      "name": "fin_es_previsto",
+      "type": "boolean",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "institucion",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Congreso Nacional",
+          "Asamblea Legislativa Plurinacional"
+        ]
+      }
+    },
+    {
+      "name": "diputados_titulares",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 130,
+        "maximum": 130
+      }
+    },
+    {
+      "name": "senadores_titulares",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "enum": [
+          27,
+          36
+        ]
+      }
+    },
+    {
+      "name": "registros_nomina",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 157,
+        "maximum": 332
+      }
+    },
+    {
+      "name": "personas_con_nombre",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 156,
+        "maximum": 332
+      }
+    },
+    {
+      "name": "incidencias_count",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "diferencias_reparto_count",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    }
+  ]
+}

@@ -4,8 +4,11 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Sources from '../components/Sources.astro';
 ---
-<AtlasLayout>
+<AtlasLayout
+ title="Fuentes y datos | Atlas parlamentario de Bolivia (1982–2026)"
+ description="Metodología, inventario oficial de fuentes documentales del OEP/TSE y portales legislativos, criterios de color y trazabilidad del Atlas parlamentario de Bolivia."
+>
  <Header />
- <main class="module-page"><Sources /></main>
+ <main id="contenido" class="module-page"><Sources /></main>
  <Footer />
 </AtlasLayout>

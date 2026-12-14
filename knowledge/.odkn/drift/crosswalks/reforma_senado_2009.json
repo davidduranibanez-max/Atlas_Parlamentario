@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-13T20:12:40Z",
+  "concept_id": "crosswalks/reforma_senado_2009",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 299,
+        "checks": [
+          {
+            "affected_count": 0,
+            "rule_id": "crosswalk-integrity",
+            "severity": "info",
+            "status": "pass"
+          }
+        ],
+        "profiled_at": "2026-12-13T20:12:40Z",
+        "row_count": 3
+      },
+      "target_ref": "crosswalks/reforma_senado_2009.csv",
+      "target_sha256": "f7366f4ef45370790e0db17ede35eca97608da5b364034a561f502ba981fcf94"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

@@ -1,0 +1,48 @@
+name: atlas-parlamentario-bolivia-datasets
+title: Atlas Parlamentario de Bolivia (1982–2026) — Recursos Tabulares
+resources:
+  - name: gestiones_resumen
+    path: gestiones_resumen.csv
+    format: csv
+    mediatype: text/csv
+    schema: gestiones_resumen.schema.json
+  - name: bancadas_por_gestion
+    path: bancadas_por_gestion.csv
+    format: csv
+    mediatype: text/csv
+    schema: bancadas_por_gestion.schema.json
+  - name: distribucion_departamental
+    path: distribucion_departamental.csv
+    format: csv
+    mediatype: text/csv
+    schema: distribucion_departamental.schema.json
+  - name: directivas_camaras
+    path: directivas_camaras.csv
+    format: csv
+    mediatype: text/csv
+    schema: directivas_camaras.schema.json
+  - name: comisiones_legislativas
+    path: comisiones_legislativas.csv
+    format: csv
+    mediatype: text/csv
+    schema: comisiones_legislativas.schema.json
+  - name: cronologia_sucesos
+    path: cronologia_sucesos.csv
+    format: csv
+    mediatype: text/csv
+    schema: cronologia_sucesos.schema.json
+  - name: leyes_promulgadas
+    path: leyes_promulgadas.csv
+    format: csv
+    mediatype: text/csv
+    schema: leyes_promulgadas.schema.json
+  - name: proyectos_ley
+    path: proyectos_ley.csv
+    format: csv
+    mediatype: text/csv
+    schema: proyectos_ley.schema.json
+  - name: fichas_legisladores_2025
+    path: fichas_legisladores_2025.csv
+    format: csv
+    mediatype: text/csv
+    schema: fichas_legisladores_2025.schema.json

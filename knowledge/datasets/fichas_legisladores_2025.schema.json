@@ -1,0 +1,111 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "legislador_id",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "camara",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "DIPUTADOS",
+          "SENADORES"
+        ]
+      }
+    },
+    {
+      "name": "nombre_completo",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "departamento",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "partido_sigla",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "partido_nombre",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "titularidad",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "genero_etiqueta_portal",
+      "type": "string",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "asistencias_count",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "votos_individuales_count",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "incidencias_count",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "confianza_datos",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "snapshot_utc",
+      "type": "datetime",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "perfil_url",
+      "type": "string",
+      "format": "uri",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

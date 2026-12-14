@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-13T20:12:40Z",
+  "concept_id": "datasets/directivas_y_comisiones",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 28911,
+        "profiled_at": "2026-12-13T20:12:40Z",
+        "row_count": 114
+      },
+      "target_ref": "datasets/directivas_camaras.csv",
+      "target_sha256": "bc7d9b50b960d0581374eac206feb55115b5e8df02d112f482409c037eb9c011"
+    },
+    {
+      "observed_profile": {
+        "byte_size": 97547,
+        "observed_temporal": {
+          "end": "2026-09-16T01:23:38Z",
+          "start": "2026-09-16T01:23:38Z"
+        },
+        "profiled_at": "2026-12-13T20:12:40Z",
+        "row_count": 335
+      },
+      "target_ref": "datasets/comisiones_legislativas.csv",
+      "target_sha256": "3a9a186b6bc110b0d247abef46402c09ec015920638c6e93cce7cfd2dd0f85bb"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

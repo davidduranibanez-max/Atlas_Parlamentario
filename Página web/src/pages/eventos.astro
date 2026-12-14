@@ -6,18 +6,21 @@ import manifest from '../../public/data/manifest.json';
 import events from '../../public/data/sucesos.json';
 import {eventDateLabel,eventYears,compareEvents,eventTypes,periodForRecord} from '../lib/cronologia.js';
 ---
-<AtlasLayout>
+<AtlasLayout
+ title="Eventos | Atlas parlamentario de Bolivia (1982–2026)"
+ description="Cronología de sucesos políticos, económicos, sociales, internacionales y censuras a ministros en Bolivia entre 1982 y 2026."
+>
  <Header />
- <main class="events-page">
+ <main id="contenido" class="events-page">
   <h1>Eventos</h1>
   <div class="events-controls">
    <label>Legislatura <select id="events-term">{manifest.gestiones.slice().reverse().map(g=><option value={g.id}>{g.periodo.etiqueta}</option>)}<option value="sin-asignar">Sin legislatura asignada</option></select></label>
    <label>Año <select id="events-year">{manifest.anios.slice().reverse().map(row=><option value={row.anio}>{row.anio}</option>)}</select></label>
-   <label>Tipo <select id="events-type"><option value="">Todos</option>{Object.entries(eventTypes).filter(([key])=>key!=='censura').map(([key,type])=><option value={key}>{type.singular}</option>)}</select></label>
+   <label>Tipo <select id="events-type"><option value="">Todos</option>{Object.entries(eventTypes).map(([key,type])=><option value={key}>{type.singular}</option>)}</select></label>
   </div>
   <p id="events-count" role="status"></p>
   <ul class="events-list">
-   {events.filter(event=>event.tipo!=='censura').sort(compareEvents).map(event=><li data-id={event.id} data-years={eventYears(event).join(',')} data-term={periodForRecord(event)||'sin-asignar'} data-type={event.tipo}><time datetime={event.fecha_fin?undefined:event.fecha}>{eventDateLabel(event)}</time><span>{eventTypes[event.tipo].singular}</span><div><a href={event.fuente_fecha||event.url} target="_blank" rel="noopener noreferrer">{event.titulo} ↗</a>{event.nota_fecha&&<small class="event-date-note">{event.nota_fecha}</small>}</div></li>)}
+   {events.slice().sort(compareEvents).map(event=><li data-id={event.id} data-years={eventYears(event).join(',')} data-term={periodForRecord(event)||'sin-asignar'} data-type={event.tipo}><time datetime={event.fecha_fin?undefined:event.fecha}>{eventDateLabel(event)}</time><span>{eventTypes[event.tipo].singular}</span><div><a href={event.fuente_fecha||event.url} target="_blank" rel="noopener noreferrer">{event.titulo} ↗</a>{event.nota_fecha&&<small class="event-date-note">{event.nota_fecha}</small>}</div></li>)}
   </ul>
  </main>
  <Footer />
@@ -44,7 +47,7 @@ import {eventDateLabel,eventYears,compareEvents,eventTypes,periodForRecord} from
    item.hidden=!matches;
    if(matches)visible++;
   }
-  count.textContent=visible+' eventos';
+  count.textContent=visible+(visible===1?' evento':' eventos');
   const url=new URL(location.href);
   url.searchParams.set('anio',year.value);
   if(term.value===defaultTerm())url.searchParams.delete('periodo');

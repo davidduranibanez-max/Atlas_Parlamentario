@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datasets/directivas_y_comisiones",
+  "resources": [
+    {
+      "id": "directivas-camaras-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/directivas_camaras.csv",
+      "contract_ref": "datasets/directivas_camaras.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 262144
+    },
+    {
+      "id": "comisiones-legislativas-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/comisiones_legislativas.csv",
+      "contract_ref": "datasets/comisiones_legislativas.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 524288
+    }
+  ]
+}

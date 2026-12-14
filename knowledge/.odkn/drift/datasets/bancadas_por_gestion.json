@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-13T20:12:40Z",
+  "concept_id": "datasets/bancadas_por_gestion",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 11714,
+        "profiled_at": "2026-12-13T20:12:40Z",
+        "row_count": 69
+      },
+      "target_ref": "datasets/bancadas_por_gestion.csv",
+      "target_sha256": "53d45b1781b593dc5e5417ab72b4e3bd68bdb781c8499cf0aae0a71076d7af34"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datasets/fichas_legisladores",
+  "resources": [
+    {
+      "id": "fichas-legisladores-2025-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/fichas_legisladores_2025.csv",
+      "contract_ref": "datasets/fichas_legisladores_2025.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 524288
+    }
+  ]
+}

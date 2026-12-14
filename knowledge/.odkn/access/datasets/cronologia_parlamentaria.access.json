@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datasets/cronologia_parlamentaria",
+  "resources": [
+    {
+      "id": "cronologia-sucesos-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/cronologia_sucesos.csv",
+      "contract_ref": "datasets/cronologia_sucesos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    },
+    {
+      "id": "leyes-promulgadas-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/leyes_promulgadas.csv",
+      "contract_ref": "datasets/leyes_promulgadas.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 1048576
+    },
+    {
+      "id": "proyectos-ley-csv-l0",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "datasets/proyectos_ley.csv",
+      "contract_ref": "datasets/proyectos_ley.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 524288
+    }
+  ]
+}

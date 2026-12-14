@@ -1,0 +1,62 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "fecha",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+      }
+    },
+    {
+      "name": "periodo",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "pattern": "^bo-eleccion-[0-9]{4}$"
+      }
+    },
+    {
+      "name": "camara",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Diputados",
+          "Senadores"
+        ]
+      }
+    },
+    {
+      "name": "titulo",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "integrantes_count",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "integrantes",
+      "type": "string",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "format": "uri",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

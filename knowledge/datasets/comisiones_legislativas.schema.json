@@ -1,0 +1,101 @@
+{
+  "$schema": "https://specs.frictionlessdata.io/schemas/table-schema.json",
+  "fields": [
+    {
+      "name": "anio",
+      "type": "integer",
+      "constraints": {
+        "required": true,
+        "minimum": 2023,
+        "maximum": 2027
+      }
+    },
+    {
+      "name": "periodo",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "pattern": "^bo-eleccion-[0-9]{4}$"
+      }
+    },
+    {
+      "name": "camara",
+      "type": "string",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "Diputados",
+          "Senadores"
+        ]
+      }
+    },
+    {
+      "name": "gestion",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "comision",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "nombre",
+      "type": "string",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "cargo",
+      "type": "string",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "comite",
+      "type": "string",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "condicion",
+      "type": "string",
+      "constraints": {
+        "required": false,
+        "enum": [
+          "Titular",
+          "Suplente"
+        ]
+      }
+    },
+    {
+      "name": "origen",
+      "type": "string",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "captura_utc",
+      "type": "datetime",
+      "constraints": {
+        "required": false
+      }
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "format": "uri",
+      "constraints": {
+        "required": true
+      }
+    }
+  ]
+}

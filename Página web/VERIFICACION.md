@@ -156,13 +156,13 @@ Se retomó la investigación completa y la conversación original de ChatGPT por
 - La prueba específica sobre la compilación final pasó en Chromium. Se comprobaron las marcas de las dos líneas en los 45 cortes de las 11 legislaturas, los expedientes enlazados, el color y el filtro de censura en las dos vistas, y la página de Eventos desde 320 px. El informe se conserva en `.respaldo-local/atlas_resultado_cronologia_20261213.json`. El servidor temporal se cerró tras la prueba.
 - Entre las 02:18 y las 02:24 de Bolivia, Windows registró 16.409.100 KiB de RAM total y entre 2,5 y 5,2 GiB disponibles, CPU entre 7 % y 44 %, y muestras de vmmemWSL de 0,80 y 2,18 GiB residentes. WSL tuvo aproximadamente 7 GiB disponibles y no utilizó swap. Había aproximadamente 19,5 GiB en C, 6,9 GiB en E y 942 GiB en el disco de Linux. Se usaron los procesos de prueba y las dependencias ya instaladas.
 
-La cobertura y los pendientes por legislatura están documentados en la [bitácora](../CRONOLOGIA.md). La verificación corresponde a la compilación local.
+La cobertura y los pendientes por legislatura están documentados en la [metodología de cronología](../knowledge/rules/metodologia_cronologia.md). La verificación corresponde a la compilación local.
 
 ## Corrección de los períodos y las marcas · 13 de diciembre de 2026, 02:33, hora de Bolivia
 
 Pasaron las 13 pruebas de lógica en el entorno normal y se compilaron las cinco rutas con WSL. En la pestaña local de Chrome se comprobó que la segunda vuelta de octubre de 2025 aparece en 2020–2025 y la posesión de noviembre en 2025–2030. Eventos reproduce la asignación. El navegador midió 15 × 15 píxeles en todas las marcas del período probado. La línea global tenía cero marcas vacías y cero censuras. La censura de agosto de 2026 apareció en la línea legislativa. Se volvió al año que el usuario tenía abierto.
 
-La corrección cambió el criterio de asignación y el recuento visible. Quedan 405 sucesos asignados de las cuatro categorías y faltan 695 para llegar a 100 en cada uno de los once períodos. La tabla actualizada de la [bitácora](../CRONOLOGIA.md) indica el faltante de cada legislatura. La medición previa a la compilación registró 4,8 GiB disponibles de RAM de Windows, CPU de 22 %, 7.092 MiB disponibles en WSL, cero swap utilizada y 6,9 GiB libres en E.
+La corrección cambió el criterio de asignación y el recuento visible. Quedan 405 sucesos asignados de las cuatro categorías y faltan 695 para llegar a 100 en cada uno de los once períodos. La tabla actualizada de la [metodología de cronología](../knowledge/rules/metodologia_cronologia.md) indica el faltante de cada legislatura. La medición previa a la compilación registró 4,8 GiB disponibles de RAM de Windows, CPU de 22 %, 7.092 MiB disponibles en WSL, cero swap utilizada y 6,9 GiB libres en E.
 
 ## Disposición de la cronología · 13 de diciembre de 2026, 02:38, hora de Bolivia
 
@@ -178,7 +178,7 @@ Se corrigió la regla de navegación móvil que causaba una cabecera de 103 px a
 
 Se eliminaron tres números de CI de los títulos de proyectos en la copia pública. La revisión de las nóminas no encontró números de CI. Antes de compilar se midieron 3,43 GiB libres de RAM en Windows, 37 % de CPU, 7.101 MiB disponibles en Linux, swap sin uso y 6,9 GiB libres en E. La consulta posterior a CIM desde el entorno restringido fue denegada; el trabajo pesado ya había finalizado.
 
-La investigación sigue pendiente en el alcance detallado en `../CRONOLOGIA.md`: 695 eventos y 100 proyectos por cada una de nueve legislaturas anteriores a 2020. La publicación no se describe como cobertura completa.
+La investigación sigue pendiente en el alcance detallado en `../knowledge/rules/metodologia_cronologia.md`: 695 eventos y 100 proyectos por cada una de nueve legislaturas anteriores a 2020. La publicación no se describe como cobertura completa.
 
 
 ## Cierre de la actualización del 13 de diciembre de 2026

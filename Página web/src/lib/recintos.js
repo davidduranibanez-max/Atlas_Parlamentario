@@ -19,7 +19,8 @@ export function historicRows(chamber,total){
  const slots=historicSeatPositions(chamber,total);
  return Array.from({length:Math.max(...slots.map(p=>p.row))+1},(_,row)=>slots.filter(p=>p.row===row).length);
 }
-export function planForVenue(chamber,total,venue){
- const base=`./assets/template/plano-${chamber.toLowerCase()}`;
- return venue==='antiguo'?`${base}-antiguo${chamber==='Senadores'?`-${total}`:''}.svg`:`${base}.svg`;
+export function planForVenue(chamber,total,venue,base='/'){
+ const prefix=base.endsWith('/')?base:`${base}/`;
+ const root=`${prefix}assets/template/plano-${chamber.toLowerCase()}`;
+ return venue==='antiguo'?`${root}-antiguo${chamber==='Senadores'?`-${total}`:''}.svg`:`${root}.svg`;
 }

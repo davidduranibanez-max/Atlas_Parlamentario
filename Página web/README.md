@@ -10,10 +10,10 @@ Para iniciarlo después, abre `Iniciar atlas.cmd` en Windows o ejecuta `npm star
 
 ## Procedencia
 
-- Nóminas: `E:\Exsecutor000\Bases de datos\Asamblea Legislativa\parlamentarios_AAAA_AAAA.csv`.
+- Nóminas: archivos `parlamentarios_AAAA_AAAA.csv` de la carpeta documental local indicada con `--fuente-alp` o `ATLAS_FUENTE_ALP`.
 - Enriquecimiento de fichas 2025–2030: base SQLite de sólo lectura en `ALP 2025_2030` dentro de esa carpeta.
 - Normas, asignaciones electorales y referencias anuales: investigación electoral ya preparada en este proyecto.
-- Plantilla visual: copias de los estilos y planos del simulador en `D:\Codex trabajo\Asamblea Legislativa\web`. Las copias están en `public/assets/template` y se incluyen en `dist/assets/template`; los originales permanecen intactos.
+- Plantilla visual: planos vectoriales e icono en `public/assets/template`, incluidos en `dist/assets/template`.
 
 La exportación utiliza los archivos por legislatura porque pueden estar más actualizados que el consolidado. Conserva los 2.261 registros originales, incluidas incidencias, sin sustituir siglas por conjeturas. Incorpora 310 fichas del portal cuando hay una coincidencia única de nombre, cámara, departamento y condición. Las fotografías son referencias remotas publicadas en esa base; su disponibilidad depende del portal y la ficha muestra iniciales si no cargan.
 
@@ -43,14 +43,14 @@ Cada marca corresponde a un registro. Las marcas se agrupan por año en dos fila
 
 - `public/data/lineas_tiempo.json` registra los archivos de cada línea. Los elementos de `sucesos.json` tienen fecha con precisión de año, mes o día, tipo, título resumido y enlace a una fuente. La selección abarca los 45 cortes de 1982 a 2026 y utiliza prensa, Wikipedia y registros oficiales. Se registran las fechas con la precisión que permite cada fuente.
 - `leyes.json` contiene una selección de leyes promulgadas, identificadas por fecha y número, con un enlace al texto de la [Gaceta Oficial](https://www.gacetaoficialdebolivia.gob.bo/). Para la [Ley 3942](https://www.lexivox.org/norms/BO-L-3942.html) se usa Lexivox porque el enlace de la Gaceta abre otra disposición. Los números pueden repetirse en distintas épocas. La inclusión histórica no afirma vigencia actual. Antes de incorporar una norma, contrastar número, objeto y fecha del texto, pues la fecha del buscador puede diferir.
-- `proyectos_ley.json` conserva expedientes de 2020–2025 y 2025–2030 fuera de la línea legislativa. Muestra número, cámara de origen y gestión del proyecto, con enlace a su ficha oficial. La [bitácora de la cronología](../CRONOLOGIA.md) detalla los criterios, la cobertura y los períodos pendientes.
+- `proyectos_ley.json` conserva expedientes de 2020–2025 y 2025–2030 fuera de la línea legislativa. Muestra número, cámara de origen y gestión del proyecto, con enlace a su ficha oficial. La [metodología de cronología y leyes](../knowledge/rules/metodologia_cronologia.md) detalla los criterios, la cobertura y los períodos pendientes.
 - `src/components/Contact.astro` reúne presentación, créditos y contacto. «Abrir correo» prepara un borrador con el año y la sugerencia en la aplicación configurada en el dispositivo. Si no hay aplicación vinculada, se puede copiar el correo visible. El Atlas no almacena ni transmite el formulario a un servidor.
 
 Las referencias visuales son las [barras de estado de data.gov.sg](https://status.data.gov.sg/) y la [tipografía y composición de Anthropic](https://www.anthropic.com/). El diseño usa fuentes del sistema y mantiene las fotos y planos del Atlas.
 
 ## Actualizar la copia de datos
 
-Ejecuta `python scripts/exportar_datos.py` desde esta carpeta, o `python3 scripts/exportar_datos.py` en WSL. El script sólo lee la fuente y actualiza los JSON en `public/data`. Después ejecuta `npm run build` para regenerar `dist`. La nómina contiene referencias a 310 JSON de fichas extensas; cada ficha se descarga únicamente cuando se selecciona su registro. No modifica los CSV, la base SQLite ni los documentos originales. Acepta `--origen` para indicar otra ubicación de la misma estructura. La configuración de líneas de tiempo no se sobrescribe.
+Ejecuta `python scripts/exportar_datos.py --fuente-alp <ruta>` (o `python3` en Linux/WSL, o define la variable `ATLAS_FUENTE_ALP`) desde esta carpeta. El script sólo lee la fuente y actualiza los JSON en `public/data`. Después ejecuta `npm run build` para regenerar `dist`. La nómina contiene referencias a 310 JSON de fichas extensas; cada ficha se descarga únicamente cuando se selecciona su registro. No modifica los CSV, la base SQLite ni los documentos originales. Acepta `--fuente-alp` (y el alias `--origen`) para indicar la ubicación de la carpeta documental. La configuración de líneas de tiempo no se sobrescribe.
 
 ## Desarrollo y compilación
 

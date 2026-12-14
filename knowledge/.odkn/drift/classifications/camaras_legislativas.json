@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-13T20:12:40Z",
+  "concept_id": "classifications/camaras_legislativas",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 1767,
+        "profiled_at": "2026-12-13T20:12:40Z",
+        "row_count": 11
+      },
+      "target_ref": "classifications/camaras_legislativas.csv",
+      "target_sha256": "3d8cb67a16d10de79c29bb2a02d6131d22bbfea26c15916c5d0d2cc66d64ca6f"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}

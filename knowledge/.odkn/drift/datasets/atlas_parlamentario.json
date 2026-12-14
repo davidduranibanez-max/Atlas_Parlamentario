@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-13T20:12:40Z",
+  "concept_id": "datasets/atlas_parlamentario",
+  "distributions": [
+    {
+      "observed_profile": {
+        "byte_size": 1259,
+        "profiled_at": "2026-12-13T20:12:40Z",
+        "row_count": 11
+      },
+      "target_ref": "datasets/gestiones_resumen.csv",
+      "target_sha256": "c038e4c5d631193715e9e6f02d08e985627989b74241c7a7dfe2b0269e97e63f"
+    }
+  ],
+  "evidence_class": "observed_attestation",
+  "status": "ok"
+}
