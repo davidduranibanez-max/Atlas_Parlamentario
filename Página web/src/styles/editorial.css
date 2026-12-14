@@ -438,3 +438,101 @@ html.dark dialog::backdrop{background:rgba(5,7,10,.72)}
  .odkn-meta-grid{grid-template-columns:minmax(0,1fr)}
  .odkn-card{padding:14px 12px}
 }
+
+/* Vistas del explorador: controles superiores como en el simulador legislativo. */
+.atlas-explorer{display:grid;gap:14px}
+.atlas-explorer-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 13px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
+.atlas-current-period{display:grid;gap:4px;min-width:0}
+.atlas-current-period span{font-size:8px;letter-spacing:1.4px;color:var(--subtle)}
+.atlas-current-period strong{font:normal 20px Georgia,serif;color:var(--ink)}
+.atlas-view-tabs{display:flex;gap:5px;padding:4px;border:1px solid var(--border);border-radius:10px;background:var(--cream)}
+.atlas-view-tabs button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:6px 11px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--subtle);font-size:11px;white-space:nowrap}
+.atlas-view-tabs button:hover,.atlas-view-tabs button:focus-visible{color:var(--ink);background:var(--mint);outline:none}
+.atlas-view-tabs button.is-selected{color:var(--ink);background:var(--mint);border-color:var(--ring)}
+.atlas-view-tabs svg{width:16px;height:16px;flex:none}
+.atlas-view-panel{min-width:0}
+.atlas-filter-panel{padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--panel)}
+.atlas-filter-panel>h2{margin:0 0 12px;font:normal 22px Georgia,serif}
+.atlas-filter-panel .atlas-filters{grid-template-columns:minmax(150px,1.15fr) repeat(4,minmax(130px,1fr)) minmax(190px,1.65fr);margin-bottom:9px}
+.atlas-filter-panel>.clear-filters{margin:0 0 0 18px}
+.atlas-filter-panel>.results-line{margin:10px 0 0}
+.parliamentarian-layout{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.directory-layout{min-width:0}
+.directory-layout>.section-top{align-items:center;margin-bottom:10px}
+.directory-layout>.section-top h2{font:normal 21px Georgia,serif;margin:0}
+.directory-layout>.section-top small{font-size:10px;color:var(--subtle)}
+.profile-layout{position:static;top:auto;min-width:0;border:1px solid var(--border);border-radius:16px;background:var(--panel);overflow:hidden}
+.profile-heading{margin:0;padding:12px 16px;border-bottom:1px solid var(--border);font:normal 21px Georgia,serif}
+.profile-layout .atlas-person-panel{position:static}
+#profile-layout .atlas-person-panel.is-selected{overflow-x:hidden;overflow-y:auto}
+@media(max-width:760px){
+ .atlas-explorer-header{align-items:stretch;flex-direction:column;gap:9px;padding:10px}
+ .atlas-current-period strong{font-size:18px}
+ .atlas-view-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .atlas-view-tabs button{gap:5px;padding:6px 4px;font-size:9px}
+ .atlas-view-tabs svg{width:14px;height:14px}
+ .atlas-filter-panel{padding:12px}
+ .atlas-filter-panel .atlas-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .parliamentarian-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .profile-layout{display:block;grid-row:1;scroll-margin-top:8px}
+ .profile-layout .atlas-person-panel{display:block}
+ #profile-layout .atlas-person-panel.is-selected{max-height:calc(100dvh - 18px);overflow-x:hidden;overflow-y:auto}
+ .profile-layout .atlas-person-panel .person-body{max-height:none;overflow:visible}
+ .profile-layout .panel-placeholder{display:grid}
+ .directory-layout{grid-row:2}
+ .directory-layout>.section-top h2{font-size:19px}
+}
+@media(min-width:761px) and (max-width:1100px){.atlas-filter-panel .atlas-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* El modulador ocupa la columna lateral del hemiciclo. */
+.atlas-explorer{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(300px,.85fr);gap:18px;align-items:start}
+.atlas-modulator{min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--panel);overflow:hidden}
+.atlas-explorer-header{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:8px;gap:6px}
+.atlas-explorer-header>strong{font:normal 14px Georgia,serif;white-space:nowrap}
+.atlas-view-tabs{gap:0;padding:2px}.atlas-view-tabs button{padding:6px;font-size:10px}.atlas-view-tabs svg{width:14px;height:14px}
+.modulator-intro{margin:0;padding:18px;color:var(--subtle);font-size:12px;line-height:1.6}
+.parliamentarian-layout{grid-template-columns:1fr;gap:12px}.profile-layout{grid-row:1}.directory-layout{grid-row:2}
+.atlas-filter-panel{border:0;padding:10px}.atlas-filter-panel .atlas-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.atlas-explorer{grid-template-columns:1fr;gap:10px}.atlas-explorer-header{flex-direction:row;align-items:center}.atlas-view-tabs{width:auto;flex:1}.atlas-view-tabs button{font-size:9px}}
+
+.atlas-chamber .atlas-legend{display:none}
+.chamber-summary{padding:16px}.summary-heading{display:flex;align-items:end;justify-content:space-between;gap:12px}.summary-heading p{margin:0 0 7px;color:var(--subtle);font-size:9px;letter-spacing:1.1px}.summary-heading h2{margin:0;font:normal 22px Georgia,serif}.summary-total{text-align:right}.summary-total strong{display:block;font:normal 30px Georgia,serif}.summary-total span{color:var(--subtle);font-size:10px}.summary-chart{display:flex;height:13px;overflow:hidden;border-radius:99px;margin:18px 0 12px;background:var(--muted)}.summary-chart span{min-width:2px;background:var(--party-color)}.summary-legend{display:grid;gap:2px}.summary-legend button{display:grid;grid-template-columns:10px minmax(0,1fr) auto 48px;gap:9px;align-items:center;width:100%;padding:9px 4px;border:0;border-bottom:1px solid var(--border);background:transparent;text-align:left;color:var(--ink);font-size:12px}.summary-legend button:hover,.summary-legend button[aria-pressed=true]{background:var(--mint)}.summary-legend i{width:9px;height:9px;border-radius:50%;background:var(--party-color)}.summary-legend small{text-align:right;color:var(--subtle)}.summary-note{margin:12px 0 0;color:var(--subtle);font-size:10px;line-height:1.5}
+
+/* Modulador: composición editorial de líneas rectas. */
+.atlas-modulator,.atlas-modulator :is(.atlas-explorer-header,.atlas-view-tabs,.atlas-view-tabs button,.atlas-filter-panel,.atlas-filters,.results-line,.profile-layout,.atlas-person-panel,.party-pill,.clear-filters,.atlas-roster,.roster-group,.source-card,.partner-button,.person-detail-trigger){border-radius:0;box-shadow:none}
+.atlas-modulator{border-color:var(--border)}
+.atlas-modulator .atlas-explorer-header{padding:12px 14px;background:var(--panel)}
+.atlas-modulator .atlas-explorer-header>strong{font:normal 17px Georgia,serif}
+.atlas-modulator .atlas-view-tabs{border:0;background:transparent;gap:0;padding:0}
+.atlas-modulator .atlas-view-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:8px 7px}
+.atlas-modulator .atlas-view-tabs button.is-selected{border-bottom-color:var(--ink);background:transparent}
+.atlas-modulator .atlas-view-tabs button:hover{background:var(--muted)}
+.atlas-modulator .chamber-summary{padding:20px 16px}
+.atlas-modulator .summary-chart{border-radius:0;height:12px}
+.atlas-modulator .summary-legend i{border-radius:0}
+.atlas-modulator .summary-legend button{padding:11px 4px}
+.atlas-modulator :is(input,select){border-radius:0}
+/* La tipografía del modulador coincide con la ya definida para el Atlas. */
+.atlas-modulator{font-family:var(--sans)}
+.atlas-modulator :is(button,input,select){font-family:var(--sans)}
+.atlas-modulator :is(.atlas-explorer-header>strong,.summary-heading h2,.summary-total strong,.atlas-filter-panel>h2,.directory-layout>.section-top h2,.profile-heading){font-family:var(--book)}
+
+/* Resumen compacto para reservar altura a las bancadas. */
+.atlas-modulator .chamber-summary{padding:12px 16px}
+.atlas-modulator .summary-heading{align-items:center}
+.atlas-modulator .summary-heading p{margin:0 0 3px;font-size:9px;letter-spacing:.8px}
+.atlas-modulator .summary-heading h2{font-size:20px;line-height:1.1}
+.atlas-modulator .summary-total strong{font-size:24px;line-height:1}
+.atlas-modulator .summary-total span{font-size:9px}
+.atlas-modulator .summary-chart{height:9px;margin:10px 0 5px}
+.atlas-modulator .summary-legend{gap:0}
+.atlas-modulator .summary-legend button{padding:6px 4px;line-height:1.25}
+.atlas-modulator .summary-note{margin:8px 0 0;line-height:1.35}
+
+/* Ajuste proporcional al espacio visible, sin deformar el plano de la cámara. */
+@media(min-width:761px){
+ .atlas-explorer{grid-template-columns:minmax(0,min(70%,calc((var(--explorer-height, 600px) - 34px) * 1.51515))) minmax(300px,1fr);align-items:start}
+ .atlas-explorer .chambers-area{min-width:0}
+ .atlas-explorer #chambers{width:100%;max-width:none}
+ .atlas-modulator{max-height:var(--explorer-height,600px);overflow-y:auto}
+}

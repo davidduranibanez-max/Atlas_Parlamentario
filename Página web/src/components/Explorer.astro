@@ -1,38 +1,60 @@
 ---
 import Filters from './Filters.astro';
-import initial from '../../public/data/gestiones/bo-eleccion-2025.json';
+import initial from '../../public/data/gestiones/bo-eleccion-2020.json';
 import {chamberMarkup} from '../lib/chambers.js';
 const filters={query:'',chamber:'',condition:'Titular',department:'',party:''};
 ---
 <div id="load-error" class="state-box error-box" role="alert" hidden>
  <p></p><button type="button" class="pill-button" id="retry">Volver a intentar</button>
 </div>
-<div class="explorer-layout">
+<div class="atlas-explorer">
  <div class="chambers-area">
-  <div id="chambers" data-year="2026" data-gestion="bo-eleccion-2025|2026|" set:html={chamberMarkup(initial, filters, '', 2026, import.meta.env.BASE_URL)}></div>
-  <details id="directory-layout" class="directory-layout">
-   <summary class="directory-toggle"><span id="roster-title">Directorio por bancada</span><small id="roster-total"></small></summary>
-   <section id="roster" class="atlas-roster" aria-labelledby="roster-title">
-    <div id="roster-content"></div>
-    <button type="button" class="pill-button" id="more-people" hidden>Mostrar más personas</button>
-   </section>
-  </details>
+  <div id="chambers" data-year="2020" data-gestion="bo-eleccion-2020|2020|" set:html={chamberMarkup(initial, filters, '', 2020, import.meta.env.BASE_URL)}></div>
  </div>
- <div class="side-column">
+ <div class="atlas-modulator">
+ <header class="atlas-explorer-header">
+  <strong id="atlas-period-label">2020–2025</strong>
+  <nav class="atlas-view-tabs" role="tablist" aria-label="Vistas de la asamblea">
+   <button type="button" role="tab" id="tab-modulator" data-explorer-view="modulator" aria-controls="panel-modulator" aria-selected="true" tabindex="0" class="is-selected">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 16V9m4 7V5m4 11V7m4 9v-5"/></svg><span>Resumen</span>
+   </button>
+   <button type="button" role="tab" id="tab-filters" data-explorer-view="filters" aria-controls="panel-filters" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Filtros</span>
+   </button>
+   <button type="button" role="tab" id="tab-parliamentarian" data-explorer-view="parliamentarian" aria-controls="panel-parliamentarian" aria-selected="false" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Parlamentario</span>
+   </button>
+  </nav>
+ </header>
+ <section class="atlas-view-panel" id="panel-modulator" role="tabpanel" aria-labelledby="tab-modulator" tabindex="0">
+  <div id="chamber-summary" class="chamber-summary" aria-live="polite"></div>
+ </section>
+ <section class="atlas-view-panel" id="panel-filters" role="tabpanel" aria-labelledby="tab-filters" tabindex="0" hidden>
   <Filters />
- <details id="profile-layout" class="profile-layout">
-  <summary class="directory-toggle"><span>Ficha del parlamentario</span></summary>
-  <aside id="person-panel" class="atlas-person-panel" aria-label="Ficha del parlamentario">
-   <div class="panel-placeholder">
-    <span class="placeholder-symbol" aria-hidden="true">◎</span>
-    <p class="section-label">ELIGE UN REPRESENTANTE</p>
-    <h3>Cada escaño tiene una historia.</h3>
-    <p>Selecciona un punto del hemiciclo o un nombre del directorio para abrir su ficha.</p>
-    <small>Los puntos se agrupan por bancada. Su ubicación es esquemática.</small>
-   </div>
-  </aside>
- </details>
+ </section>
+ <section class="atlas-view-panel" id="panel-parliamentarian" role="tabpanel" aria-labelledby="tab-parliamentarian" tabindex="0" hidden>
+  <div class="parliamentarian-layout">
+   <section id="directory-layout" class="directory-layout" aria-labelledby="roster-title">
+    <header class="section-top"><h2 id="roster-title">Directorio por bancada</h2><small id="roster-total"></small></header>
+    <div id="roster" class="atlas-roster">
+     <div id="roster-content"></div>
+     <button type="button" class="pill-button" id="more-people" hidden>Mostrar más personas</button>
+    </div>
+   </section>
+   <section id="profile-layout" class="profile-layout" aria-labelledby="profile-heading">
+    <h2 class="profile-heading" id="profile-heading">Ficha del parlamentario</h2>
+    <aside id="person-panel" class="atlas-person-panel" aria-label="Ficha del parlamentario">
+     <div class="panel-placeholder">
+      <span class="placeholder-symbol" aria-hidden="true">◎</span>
+      <p class="section-label">ELIGE UN REPRESENTANTE</p>
+      <h3>Cada escaño tiene una historia.</h3>
+      <p>Selecciona un punto del hemiciclo o un nombre del directorio para abrir su ficha.</p>
+      <small>Los puntos se agrupan por bancada. Su ubicación es esquemática.</small>
+     </div>
+    </aside>
+   </section>
+  </div>
+ </section>
  </div>
 </div>
 <dialog id="person-modal" class="person-modal" closedby="any" aria-labelledby="person-modal-title"></dialog>
-

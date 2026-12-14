@@ -4,7 +4,7 @@ title: "Atlas Parlamentario de Bolivia (1982–2026) — Paquete de Conocimiento
 description: "Paquete de conocimiento abierto (OKF v0.3 / ODKN v0.4) con contratos tabulares, clasificadores, correspondencias longitudinales, variables, reglas metodológicas y cómputos verificables del Poder Legislativo de Bolivia entre 1982 y 2026."
 license: "CC-BY-4.0"
 x-odkn:
-  base_uri: https://andres-chirinos.github.io/atlas-parlamentario/knowledge/
+  base_uri: https://davidduranibanez-max.github.io/Atlas_Parlamentario/knowledge/
   tlp_ceiling: TLP:CLEAR
   prefixes:
     dct: http://purl.org/dc/terms/

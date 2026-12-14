@@ -19,6 +19,8 @@ La exportación utiliza los archivos por legislatura porque pueden estar más ac
 
 ## Uso
 
+El explorador muestra el hemiciclo junto a un panel con las vistas «Resumen», «Filtros» y «Parlamentario». El resumen presenta los titulares de la cámara visible por bancada, con colores, cantidades y porcentajes; seleccionar una bancada aplica el filtro. Al abrir el sitio sin parámetros se muestra 2020–2025. El tamaño del plano se ajusta al espacio disponible en escritorio sin alterar su proporción. Las cifras corresponden a la nómina electoral de origen y no reconstruyen cambios posteriores de bancada.
+
 Asamblea, Sistema electoral, Fuentes y datos y Sugerencias tienen páginas propias. La navegación conserva el año seleccionado. La página electoral permite elegir otro año y volver a la Asamblea con ese corte.
 
 El año se elige en la cronología o en los filtros sobre la ficha. Cámara, departamento, bancada, condición y búsqueda se combinan. La búsqueda admite nombres sin tildes. Los puntos representan titulares y conservan su posición al filtrar; los suplentes se consultan en el directorio y en las parejas que la fuente identifica de forma unívoca.

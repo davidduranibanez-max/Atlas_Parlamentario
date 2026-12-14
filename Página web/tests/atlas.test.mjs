@@ -110,8 +110,8 @@ test('recintos históricos preservan 130 diputados y Senado de 27 o 36, con camb
   assert.notDeepEqual(slots,seatPositions(chamber,total));
  }
  assert.equal(planForVenue('Senadores',27,'antiguo'),'/assets/template/plano-senadores-antiguo-27.svg');
- assert.equal(planForVenue('Senadores',36,'antiguo','/atlas-parlamentario/'),'/atlas-parlamentario/assets/template/plano-senadores-antiguo-36.svg');
- assert.equal(planForVenue('Diputados',130,'actual','/atlas-parlamentario'),'/atlas-parlamentario/assets/template/plano-diputados.svg');
+ assert.equal(planForVenue('Senadores',36,'antiguo','/Atlas_Parlamentario/'),'/Atlas_Parlamentario/assets/template/plano-senadores-antiguo-36.svg');
+ assert.equal(planForVenue('Diputados',130,'actual','/Atlas_Parlamentario'),'/Atlas_Parlamentario/assets/template/plano-diputados.svg');
 });
 
 test('las posiciones antiguas conservan los centros y las proporciones medidas de las referencias',async()=>{

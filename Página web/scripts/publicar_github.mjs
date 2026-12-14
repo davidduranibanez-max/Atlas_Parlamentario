@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const owner='andres-chirinos',name='atlas-parlamentario';
+const owner='davidduranibanez-max',name='Atlas_Parlamentario';
 const remote=`https://github.com/${owner}/${name}.git`;
 const git=process.platform==='win32'?'C:/Program Files/Git/cmd/git.exe':'git';
 const env={...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'never',GIT_OPTIONAL_LOCKS:'0'};
@@ -12,7 +12,7 @@ const run=(args,options={})=>execFileSync(git,['-C',root,...args],{encoding:'utf
 try{
  if(!existsSync(join(root,'.publicacion-limpia.json')))throw new Error('Publica desde la carpeta Publicación GitHub, que conserva una copia sin CI y un historial independiente.');
  const approval=JSON.parse(readFileSync(join(root,'.publicacion-limpia.json'),'utf8'));
- if(approval.cuenta!==owner||approval.ci_excluidos!==true)throw new Error('La copia no coincide con la publicación autorizada.');
+ if(approval.cuenta!==owner||approval.repositorio!==name||approval.ci_excluidos!==true)throw new Error('La copia no coincide con la publicación autorizada.');
  for(const file of readdirSync(join(root,'Página web/public/data/gestiones'))){
   if(!file.endsWith('.json'))continue;
   const data=JSON.parse(readFileSync(join(root,'Página web/public/data/gestiones',file),'utf8'));

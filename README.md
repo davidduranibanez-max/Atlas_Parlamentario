@@ -44,7 +44,7 @@ En el repositorio, abre **Settings → Pages → Build and deployment** y selecc
 
 El archivo `.github/workflows/github-pages.yml` valida el paquete `knowledge/` con `python3 scripts/validate_odkn.py knowledge`, compila Astro con Node 24 desde `Página web` y ejecuta `npm test`. Comprueba los pull requests sin desplegarlos. Al integrar los cambios en `main`, publica únicamente la salida estática `dist` en:
 
-https://andres-chirinos.github.io/atlas-parlamentario/
+https://davidduranibanez-max.github.io/Atlas_Parlamentario/
 
 Para comprobar esa misma ruta localmente, desde `Página web`:
 
@@ -53,7 +53,7 @@ npm run build:pages
 npm run preview:pages
 ```
 
-Abre http://localhost:4174/atlas-parlamentario/. Los comandos habituales `npm run build` y `npm start` mantienen el uso local en la raíz. Ejecuta de nuevo `npm run build` antes de usar `npm start` si la última compilación fue para Pages.
+Abre http://localhost:4174/Atlas_Parlamentario/. Los comandos habituales `npm run build` y `npm start` mantienen el uso local en la raíz. Ejecuta de nuevo `npm run build` antes de usar `npm start` si la última compilación fue para Pages.
 
 El despliegue sigue la [guía oficial de Astro para GitHub Pages](https://docs.astro.build/en/guides/deploy/github/).
 
